@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auth &amp; Confidentiality | CYS403 Project | SHOUG.TECH</title>
+  <meta name="description" content="Structured worksheet to evaluate login authentication, transaction authentication and data confidentiality techniques.">
+  <script>(function(){try{var d=document.documentElement,s=localStorage,t=s.getItem("shoug-theme")||"dark",l=s.getItem("shoug-lang")||"en",p=s.getItem("shoug-palette");d.setAttribute("data-theme",t);d.style.backgroundColor=t==="light"?"#f6f4fb":"#05020a";d.lang=l;d.dir=l==="ar"?"rtl":"ltr";if(p&&p!=="original")d.setAttribute("data-palette",p);}catch(e){}})();</script>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&family=Rajdhani:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../styles/main.css">
+</head>
+<body data-page="auth" data-root="../" data-crumb="Auth &amp; Confidentiality" data-crumb-ar="المصادقة والسرية">
+<main id="content" class="content" tabindex="-1">
+
+  <section class="hero">
+    <div class="hero-top">
+      <p class="course-code">CYS<span>403</span></p>
+      <span class="status-tag" id="auth-tag">0/17 RATED</span>
+    </div>
+    <h1 data-ar-text="مقيّم المصادقة والسرية">Authentication &amp; Confidentiality Evaluator</h1>
+    <p class="lead" data-ar-text="المعيار 8: تقييم تقنيات المصادقة (تسجيل الدخول والمعاملات) وتقنيات سرية البيانات. يمكن الاستعانة بسياسة الأمان أو الأسئلة الشائعة للشركة.">Rubric criterion 8: evaluate the authentication techniques (login and transactions) and data confidentiality techniques used by <span class="js-company"></span>. You may use the company's security policy or FAQ as evidence.</p>
+    <div class="bracket-row">
+      <a class="btn bracket" href="#g-login" data-ar-text="الدخول">LOGIN</a>
+      <a class="btn bracket" href="#g-tx" data-ar-text="المعاملات">TRANSACTIONS</a>
+      <a class="btn bracket" href="#g-conf" data-ar-text="السرية">CONFIDENTIALITY</a>
+      <button type="button" class="btn bracket" data-action="print" data-ar-text="طباعة">PRINT</button>
+    </div>
+  </section>
+
+  <div class="alert-banner warn" role="note"><span class="tag">SCOPE</span><p data-ar-text="مراقبة سلبية فقط: استخدموا المعلومات العامة وحساباتكم الخاصة. لا تختبروا القفل أو تحاولوا تجاوز أي ضابط.">Passive observation only: use public documentation and your own accounts. Do not test lockout, guess passwords, intercept traffic or try to bypass any control. Blur personal data in screenshots.</p></div>
+
+  <div class="data-blocks" id="auth-stats"></div>
+
+  <div id="groups"></div>
+
+  <section class="section" aria-labelledby="s-how">
+    <div class="section-label" id="s-how">04_WRITING_IT_UP</div>
+    <div class="grid c3">
+      <div class="card"><div class="item-header">IDX_01</div><h3 data-ar-text="الدليل أولاً">Evidence first</h3><p class="small" style="margin:0">Every rating needs a source: a page URL (cite it in References) or a screenshot (put it in the Appendix and refer to it).</p></div>
+      <div class="card"><div class="item-header">IDX_02</div><h3 data-ar-text="القوة والضعف">Strength and weakness</h3><p class="small" style="margin:0">Explain why a technique is strong or weak, e.g. SMS OTP is exposed to SIM-swap and phishing relays; app-based or transaction-bound codes resist them better.</p></div>
+      <div class="card"><div class="item-header">IDX_03</div><h3 data-ar-text="إلى سجل المخاطر">Feed the risk plan</h3><p class="small" style="margin:0">Weak or absent items become risks. Use "Send to risk register" to create a draft risk, then score it on the workbench.</p></div>
+    </div>
+  </section>
+
+</main>
+<script src="../javascripts/data.js"></script>
+<script src="../javascripts/core.js"></script>
+<script src="../javascripts/pages/auth.js"></script>
+</body>
+</html>

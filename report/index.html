@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report Builder | CYS403 Project | SHOUG.TECH</title>
+  <meta name="description" content="Required CYS403 report sections in order with page targets, guiding questions, formatting checklist and Word setup cheat sheet.">
+  <script>(function(){try{var d=document.documentElement,s=localStorage,t=s.getItem("shoug-theme")||"dark",l=s.getItem("shoug-lang")||"en",p=s.getItem("shoug-palette");d.setAttribute("data-theme",t);d.style.backgroundColor=t==="light"?"#f6f4fb":"#05020a";d.lang=l;d.dir=l==="ar"?"rtl":"ltr";if(p&&p!=="original")d.setAttribute("data-palette",p);}catch(e){}})();</script>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&family=Rajdhani:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../styles/main.css">
+</head>
+<body data-page="report" data-root="../" data-crumb="Report" data-crumb-ar="التقرير">
+<main id="content" class="content" tabindex="-1">
+
+  <section class="hero">
+    <div class="hero-top">
+      <p class="course-code">CYS<span>403</span></p>
+      <span class="status-tag" id="report-status">0/9 SECTIONS</span>
+    </div>
+    <h1 data-ar-text="بناء التقرير">Report Builder</h1>
+    <p class="lead" data-ar-text="الأقسام المطلوبة بالترتيب، مع عدد صفحات مقترح مجموعه بين 15 و 20 صفحة (لا تُحسب لقطات الشاشة والمخططات، فهي في الملحق).">The required sections in order, with a suggested page split that totals 15 to 20 pages. Screenshots and diagrams are not counted: they go in the appendix.</p>
+    <div class="bracket-row">
+      <a class="btn bracket" href="../" data-ar-text="نظرة عامة">OVERVIEW</a>
+      <a class="btn bracket" href="../risk-plan/" data-ar-text="خطة المخاطر">RISK PLAN</a>
+      <a class="btn bracket" href="./" aria-current="page" data-ar-text="التقرير">REPORT</a>
+      <a class="btn bracket" href="../presentation/" data-ar-text="العرض">PRESENTATION</a>
+    </div>
+  </section>
+
+  <div class="data-blocks" id="budget"></div>
+
+  <div class="note" style="margin-bottom:2rem">
+    <strong data-ar-text="النزاهة">INTEGRITY</strong>
+    <span data-ar-text="الأسئلة الإرشادية تساعدكم على التفكير. اكتبوا الإجابات بكلماتكم واستشهدوا بكل مصدر. الانتحال فوق 5% = صفر.">The guiding questions help you think; they are not text to copy. Write every answer in your own words and cite every source. Plagiarism above 5% = grade 0.</span>
+  </div>
+
+  <section class="section" id="outline" aria-labelledby="s-o">
+    <div class="section-label" id="s-o">01_OUTLINE</div>
+    <h2 data-ar-text="المخطط المطلوب">Required outline</h2>
+    <div id="sections"></div>
+  </section>
+
+  <section class="section" id="formatting" aria-labelledby="s-f">
+    <div class="section-label" id="s-f">02_FORMATTING</div>
+    <h2 data-ar-text="قائمة التنسيق">Formatting checklist</h2>
+    <p class="print-only">CYS403 project: formatting and submission checklist</p>
+    <div class="grid c2">
+      <div><h3 data-ar-text="التنسيق">Formatting</h3><ul class="checklist" id="fmt-list"></ul></div>
+      <div><h3 data-ar-text="قبل التسليم">Before submission</h3><ul class="checklist" id="sub-list"></ul></div>
+    </div>
+    <div class="btn-row no-print" style="margin-top:1rem"><button type="button" class="btn" data-action="print" data-ar-text="طباعة القوائم">Print checklists</button></div>
+  </section>
+
+  <section class="section" id="word" aria-labelledby="s-w">
+    <div class="section-label" id="s-w">03_WORD_SETUP</div>
+    <h2 data-ar-text="إعداد Microsoft Word">Microsoft Word setup cheat sheet</h2>
+    <p class="intro" data-ar-text="اضبطوا الأنماط مرة واحدة في ملف مشترك قبل أن يبدأ أي عضو بالكتابة، حتى تتطابق الأجزاء عند الدمج.">Set the styles once in a shared template before anyone writes, so the four parts match when you merge them. Menu names are for Word for Windows/Mac (Microsoft 365).</p>
+
+    <details class="disclosure" open><summary><span class="mono small muted">0x01</span> <strong>Page: A4, single-sided</strong></summary><div class="disc-body"><ol>
+      <li><strong>Layout › Size › A4</strong>.</li>
+      <li><strong>Layout › Margins</strong>: Normal (2.54 cm) unless your instructor says otherwise.</li>
+      <li>When printing: <strong>File › Print</strong>, choose <em>Print One Sided</em>.</li>
+    </ol></div></details>
+
+    <details class="disclosure"><summary><span class="mono small muted">0x02</span> <strong>Body text: Times New Roman 12, 1.5 spacing, justified</strong></summary><div class="disc-body"><ol>
+      <li>On <strong>Home</strong>, right-click the <strong>Normal</strong> style › <strong>Modify…</strong></li>
+      <li>Font: <strong>Times New Roman</strong>, size <strong>12</strong>.</li>
+      <li>Click the <strong>Justify</strong> alignment button (or <kbd>Ctrl</kbd>+<kbd>J</kbd>).</li>
+      <li>Click the <strong>1.5 line spacing</strong> button (or <strong>Format › Paragraph › Line spacing: 1.5 lines</strong>).</li>
+      <li>Tick <strong>New documents based on this template</strong> only if you want it as your default, then <strong>OK</strong>.</li>
+      <li>To fix pasted text: select all (<kbd>Ctrl</kbd>+<kbd>A</kbd>) and click the <strong>Normal</strong> style, or use <strong>Paste › Keep Text Only</strong>.</li>
+    </ol></div></details>
+
+    <details class="disclosure"><summary><span class="mono small muted">0x03</span> <strong>Headings: capitalized, bold, left aligned</strong></summary><div class="disc-body"><ol>
+      <li>Right-click <strong>Heading 1</strong> › <strong>Modify…</strong> › Times New Roman, bold, colour <strong>Automatic</strong> (black), <strong>Align Left</strong>.</li>
+      <li><strong>Format › Font…</strong> › tick <strong>All caps</strong> if you want headings fully capitalized; otherwise type them in Title Case consistently.</li>
+      <li>Repeat for <strong>Heading 2</strong> (subtitles). Always apply headings with the styles: the automatic table of contents depends on them.</li>
+    </ol></div></details>
+
+    <details class="disclosure"><summary><span class="mono small muted">0x04</span> <strong>Header, footer and page numbers on every page</strong></summary><div class="disc-body"><ol>
+      <li><strong>Insert › Header › Blank</strong>: e.g. "CYS403 – Security Risk Management Project – <span class="js-company"></span>".</li>
+      <li><strong>Insert › Footer › Blank</strong>: e.g. group member names or course code.</li>
+      <li><strong>Insert › Page Number › Bottom of Page</strong> (or <em>Current Position</em> inside the footer).</li>
+      <li>Make sure <strong>Different First Page</strong> is <em>unticked</em> in Header &amp; Footer tools, because the rule is every page.</li>
+      <li>Double-click the body to leave the header/footer.</li>
+    </ol></div></details>
+
+    <details class="disclosure"><summary><span class="mono small muted">0x05</span> <strong>Automatic table of contents</strong></summary><div class="disc-body"><ol>
+      <li>Put the cursor on the page after the cover sheet.</li>
+      <li><strong>References › Table of Contents › Automatic Table 1</strong>.</li>
+      <li>It lists every Heading 1 (titles) and Heading 2 (subtitles) with page numbers.</li>
+      <li>After the last edit: click the table › <strong>Update Table › Update entire table</strong>.</li>
+    </ol></div></details>
+
+    <details class="disclosure"><summary><span class="mono small muted">0x06</span> <strong>Citations, captions and the appendix</strong></summary><div class="disc-body"><ol>
+      <li><strong>References › Style › APA</strong>, then <strong>Insert Citation › Add New Source</strong>, or paste the formatted list from the <a href="../references/">References Manager</a>.</li>
+      <li>For screenshots in the appendix: right-click › <strong>Insert Caption…</strong> › label "Figure", e.g. "Figure A1: Login page with OTP prompt".</li>
+      <li>Refer to them from the body: "(see Figure A1 in the Appendix)".</li>
+    </ol></div></details>
+
+    <details class="disclosure"><summary><span class="mono small muted">0x07</span> <strong>Spell-check, proofread and merge</strong></summary><div class="disc-body"><ol>
+      <li><strong>Review › Spelling &amp; Grammar</strong> (<kbd>F7</kbd>) and <strong>Review › Editor</strong>.</li>
+      <li>Merge the four parts with <strong>Paste › Use Destination Styles</strong> so formatting stays consistent.</li>
+      <li>Swap sections: each member proofreads a section they did not write.</li>
+      <li>Run the similarity check after merging, not before: the 5% limit applies to the whole report.</li>
+    </ol></div></details>
+  </section>
+
+</main>
+<script src="../javascripts/data.js"></script>
+<script src="../javascripts/core.js"></script>
+<script src="../javascripts/pages/report.js"></script>
+</body>
+</html>

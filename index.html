@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview | CYS403 Project | SHOUG.TECH</title>
+  <meta name="description" content="CYS403 Security Risk Management semester project prep hub: rubric, risk plan workbench, report builder and presentation prep.">
+  <script>(function(){try{var d=document.documentElement,s=localStorage,t=s.getItem("shoug-theme")||"dark",l=s.getItem("shoug-lang")||"en",p=s.getItem("shoug-palette");d.setAttribute("data-theme",t);d.style.backgroundColor=t==="light"?"#f6f4fb":"#05020a";d.lang=l;d.dir=l==="ar"?"rtl":"ltr";if(p&&p!=="original")d.setAttribute("data-palette",p);}catch(e){}})();</script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&family=Rajdhani:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body data-page="home" data-root="" data-crumb="Overview" data-crumb-ar="نظرة عامة">
+<main id="content" class="content" tabindex="-1">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-top">
+      <p class="course-code">CYS<span>403</span></p>
+      <span class="status-tag"><span class="pulse" aria-hidden="true"></span><span data-ar-text="قيد التنفيذ">IN PROGRESS</span></span>
+    </div>
+    <h1 id="hero-title" data-ar-text="مركز التحضير لمشروع الفصل الدراسي">Semester Project Prep Hub</h1>
+    <p class="lead" data-ar-text="تخطيط وكتابة وعرض مشروع إدارة المخاطر الأمنية لشركة سعودية واحدة: تقييم التهديدات والمخاطر، خطة إدارة المخاطر، المعالجة، وتحسين ثلاثية CIA.">Plan, write and present our Security Risk Management, Governance and Control project on one KSA entity: threat and risk assessment, a risk management plan, mitigation, and how our approach improves the CIA triad.</p>
+    <p class="mono small secondary">TARGET_ENTITY: <b class="js-company"></b></p>
+    <div class="bracket-row">
+      <a class="btn bracket" href="./" aria-current="page" data-ar-text="نظرة عامة">OVERVIEW</a>
+      <a class="btn bracket" href="risk-plan/" data-ar-text="خطة المخاطر">RISK PLAN</a>
+      <a class="btn bracket" href="report/" data-ar-text="التقرير">REPORT</a>
+      <a class="btn bracket" href="presentation/" data-ar-text="العرض">PRESENTATION</a>
+    </div>
+  </section>
+
+  <div class="data-blocks" role="list" aria-label="Project facts">
+    <div class="data-block" role="listitem"><span class="k" data-ar-text="الوزن">Weight</span><span class="v">15<small>%</small></span></div>
+    <div class="data-block" role="listitem"><span class="k" data-ar-text="المجموعة">Group</span><span class="v">4 <small data-ar-text="أعضاء">students</small></span></div>
+    <div class="data-block" role="listitem"><span class="k" data-ar-text="الصفحات">Pages</span><span class="v">15-20</span></div>
+    <div class="data-block" role="listitem"><span class="k" data-ar-text="المراجع">Refs</span><span class="v">20-30</span></div>
+    <div class="data-block" role="listitem"><span class="k" data-ar-text="العرض">Talk</span><span class="v">10-15 <small>min</small></span></div>
+    <div class="data-block" role="listitem"><span class="k" data-ar-text="التسليم">Submit</span><span class="v">W12</span></div>
+  </div>
+
+  <div class="alert-banner" role="alert">
+    <span class="tag">ALERT_01</span>
+    <p data-ar-text="نسبة الانتحال التي تتجاوز 5% = الدرجة صفر للمشروع.">Plagiarism above 5% = grade 0 for the project.</p>
+  </div>
+  <div class="alert-banner" role="alert">
+    <span class="tag">ALERT_02</span>
+    <p data-ar-text="التسليم المتأخر يخسر نصف الدرجة الكلية. سلّموا النسخة الإلكترونية والمطبوعة في الأسبوع 12.">Late submission loses half of the total marks. Submit both the softcopy and the printed copy in Week 12.</p>
+  </div>
+
+  <section class="section" aria-labelledby="s-status" style="margin-top:2.5rem">
+    <div class="section-label" id="s-status">01_SYSTEM_STATUS</div>
+    <h2 data-ar-text="التقدم العام">Overall progress</h2>
+    <div class="grid c2">
+      <div class="card">
+        <div class="item-header">ITEM_01 // PROGRESS</div>
+        <div style="display:flex;align-items:baseline;gap:1rem;margin:.5rem 0 1rem">
+          <span class="total-big" id="overall-pct">0<small>%</small></span>
+          <span class="small muted" data-ar-text="متوسط كل قوائم المهام والأدوات">average of every checklist and workbench</span>
+        </div>
+        <div class="meter big" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-meter" aria-label="Overall progress"><span style="width:0"></span></div>
+        <div id="area-meters" style="margin-top:1rem"></div>
+      </div>
+      <div class="terminal" aria-label="Project log">
+        <div class="terminal-bar"><i></i><i></i><i></i><span class="tid">ID: CYS403_PROJECT_LOG</span></div>
+        <div class="terminal-body" id="term" aria-live="off"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="deadlines" aria-labelledby="s-dead">
+    <div class="section-label" id="s-dead">02_DEADLINES</div>
+    <h2 data-ar-text="المواعيد النهائية">Deadlines</h2>
+    <p class="intro" data-ar-text="أدخلوا التواريخ الحقيقية من المدرس. التسليم في الأسبوع 12 والعروض في الأسبوعين 13 و 14.">Enter the real dates from the instructor. Submission is in Week 12; presentations are in Weeks 13 and 14. The countdown in the top bar uses the submission date.</p>
+    <div class="grid c2">
+      <div class="card">
+        <div class="item-header">ITEM_02 // SUBMISSION_W12</div>
+        <label class="field" style="margin:.75rem 0">
+          <span data-ar-text="موعد التسليم (الأسبوع 12)">Submission deadline (Week 12)</span>
+          <input type="datetime-local" id="deadline-input">
+        </label>
+        <div class="data-blocks" id="cd-submit" style="margin:.5rem 0 0"></div>
+      </div>
+      <div class="card">
+        <div class="item-header">ITEM_03 // PRESENTATION_W13-14</div>
+        <label class="field" style="margin:.75rem 0">
+          <span data-ar-text="موعد عرضنا (الأسبوع 13 أو 14)">Our presentation slot (Week 13 or 14)</span>
+          <input type="datetime-local" id="pres-input">
+        </label>
+        <div class="data-blocks" id="cd-pres" style="margin:.5rem 0 0"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="s-mod">
+    <div class="section-label" id="s-mod">03_MODULES</div>
+    <h2 data-ar-text="الوحدات">Modules</h2>
+    <div class="grid auto" id="modules"></div>
+  </section>
+
+  <section class="section" aria-labelledby="s-sync">
+    <div class="section-label" id="s-sync">04_DATA_SYNC</div>
+    <h2 data-ar-text="مشاركة التقدم بين الأعضاء الأربعة">Share progress between the four of us</h2>
+    <div class="grid c2">
+      <div class="card">
+        <ol>
+          <li data-ar-text="كل شيء يُحفظ تلقائيًا في هذا المتصفح فقط.">Everything saves automatically in this browser only (localStorage).</li>
+          <li data-ar-text="صدّروا ملف JSON وأرسلوه في مجموعة الفريق.">Export a JSON file and send it in the group chat.</li>
+          <li data-ar-text="الأعضاء الآخرون يستوردون الملف ويختارون دمج أو استبدال.">The others import it and choose Merge (combine with theirs) or Replace (use the file only).</li>
+          <li data-ar-text="اتفقوا على عضو واحد يحتفظ بالنسخة الرئيسية قبل كل اجتماع.">Agree on one member who keeps the master copy before each meeting.</li>
+        </ol>
+        <div class="btn-row">
+          <button type="button" class="btn primary" data-action="export" data-ar-text="تصدير JSON">Export JSON</button>
+          <button type="button" class="btn" data-action="import" data-ar-text="استيراد JSON">Import JSON</button>
+        </div>
+      </div>
+      <div class="note" style="align-self:start">
+        <strong data-ar-text="النزاهة الأكاديمية">ACADEMIC_INTEGRITY</strong>
+        <span data-ar-text="هذا الموقع يساعد على التخطيط والمتابعة فقط. نص التقرير يجب أن يكون من كتابتنا، وكل مصدر يجب الاستشهاد به. الانتحال فوق 5% يعني صفرًا.">This site helps us plan and track. The report text must be our own work, written in our own words, and every source must be cited. Similarity above 5% scores zero. Do not paste worksheet notes into the report without rewriting them as prose.</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="javascripts/data.js"></script>
+<script src="javascripts/core.js"></script>
+<script src="javascripts/pages/home.js"></script>
+</body>
+</html>

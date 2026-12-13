@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team &amp; Timeline | CYS403 Project | SHOUG.TECH</title>
+  <meta name="description" content="Group member cards, task assignment matrix and a week-by-week plan to the Week 12 submission and Week 13-14 presentations.">
+  <script>(function(){try{var d=document.documentElement,s=localStorage,t=s.getItem("shoug-theme")||"dark",l=s.getItem("shoug-lang")||"en",p=s.getItem("shoug-palette");d.setAttribute("data-theme",t);d.style.backgroundColor=t==="light"?"#f6f4fb":"#05020a";d.lang=l;d.dir=l==="ar"?"rtl":"ltr";if(p&&p!=="original")d.setAttribute("data-palette",p);}catch(e){}})();</script>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&family=Rajdhani:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../styles/main.css">
+</head>
+<body data-page="team" data-root="../" data-crumb="Team &amp; Timeline" data-crumb-ar="الفريق والجدول الزمني">
+<main id="content" class="content" tabindex="-1">
+
+  <section class="hero">
+    <div class="hero-top">
+      <p class="course-code">CYS<span>403</span></p>
+      <span class="status-tag" data-ar-text="مجموعة من 4">GROUP OF 4</span>
+    </div>
+    <h1 data-ar-text="الفريق والجدول الزمني">Team &amp; Timeline</h1>
+    <p class="lead" data-ar-text="أسماء الأعضاء تظهر في كل قوائم المسؤولين وصفحة الغلاف. وزعوا كل قسم ومعيار على عضو، واتبعوا الخطة الأسبوعية حتى التسليم في الأسبوع 12.">Member names feed every owner menu in the hub. Assign each section and criterion to one member, and follow the week-by-week plan to the Week 12 submission and the Week 13-14 presentations.</p>
+    <div class="bracket-row">
+      <a class="btn bracket" href="#members" data-ar-text="الأعضاء">MEMBERS</a>
+      <a class="btn bracket" href="#matrix" data-ar-text="توزيع المهام">ASSIGNMENTS</a>
+      <a class="btn bracket" href="#timeline" data-ar-text="الجدول">TIMELINE</a>
+      <button type="button" class="btn bracket" data-action="print" data-ar-text="طباعة">PRINT</button>
+    </div>
+  </section>
+
+  <section class="section" id="members" aria-labelledby="s-m">
+    <div class="section-label" id="s-m">01_MEMBERS</div>
+    <h2 data-ar-text="أعضاء المجموعة">Group members</h2>
+    <div class="grid c4" id="member-cards"></div>
+  </section>
+
+  <section class="section" id="matrix" aria-labelledby="s-a">
+    <div class="section-label" id="s-a">02_ASSIGNMENT_MATRIX</div>
+    <h2 data-ar-text="مصفوفة توزيع المهام">Task assignment matrix</h2>
+    <p class="intro" data-ar-text="عضو واحد مسؤول عن كل صف. التغييرات هنا تحدّث صفحتي التقرير والمعايير.">One accountable member per row. Changes here update the owners on the Report Builder and Rubric Tracker, and vice versa.</p>
+    <div id="assign-table"></div>
+  </section>
+
+  <section class="section" id="timeline" aria-labelledby="s-t">
+    <div class="section-label" id="s-t">03_TIMELINE</div>
+    <h2 data-ar-text="الخطة الأسبوعية">Week-by-week plan</h2>
+    <p class="intro" data-ar-text="خطة مقترحة تبدأ من الأسبوع 6. إن بدأتم متأخرين، اجمعوا أسبوعين في أسبوع لكن لا تؤخروا الأسبوع 12.">A suggested plan from Week 6. If you started later, merge weeks, but never move Week 12: late submission loses half of the total marks.</p>
+    <div class="timeline" id="timeline-list"></div>
+  </section>
+
+</main>
+<script src="../javascripts/data.js"></script>
+<script src="../javascripts/core.js"></script>
+<script src="../javascripts/pages/team.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choose a Company | CYS403 Project | SHOUG.TECH</title>
+  <meta name="description" content="Choose one KSA entity for the CYS403 risk management project and compare how much public security information exists.">
+  <script>(function(){try{var d=document.documentElement,s=localStorage,t=s.getItem("shoug-theme")||"dark",l=s.getItem("shoug-lang")||"en",p=s.getItem("shoug-palette");d.setAttribute("data-theme",t);d.style.backgroundColor=t==="light"?"#f6f4fb":"#05020a";d.lang=l;d.dir=l==="ar"?"rtl":"ltr";if(p&&p!=="original")d.setAttribute("data-palette",p);}catch(e){}})();</script>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&family=Rajdhani:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../styles/main.css">
+</head>
+<body data-page="company" data-root="../" data-crumb="Choose a Company" data-crumb-ar="اختيار الشركة">
+<main id="content" class="content" tabindex="-1">
+
+  <section class="hero">
+    <div class="hero-top">
+      <p class="course-code">CYS<span>403</span></p>
+      <span class="status-tag" id="lock-tag">UNLOCKED</span>
+    </div>
+    <h1 data-ar-text="اختيار الشركة">Choose a Company</h1>
+    <p class="lead" data-ar-text="اختاروا جهة سعودية واحدة من الفئات التسع. اختاروا الجهة التي تنشر أكبر قدر من المعلومات الأمنية العامة، لأن التقرير يعتمد على الأدلة.">Choose ONE KSA entity from the nine allowed categories. Prefer the one that publishes the most security information: the whole report depends on evidence you can cite.</p>
+    <div class="bracket-row">
+      <a class="btn bracket" href="#categories" data-ar-text="الفئات">CATEGORIES</a>
+      <a class="btn bracket" href="#compare" data-ar-text="المقارنة">COMPARE</a>
+      <a class="btn bracket" href="#decision" data-ar-text="القرار">DECISION</a>
+    </div>
+  </section>
+
+  <section class="section" id="decision" aria-labelledby="s-dec">
+    <div class="section-label" id="s-dec">00_DECISION</div>
+    <div id="locked-panel"></div>
+  </section>
+
+  <section class="section" id="categories" aria-labelledby="s-cat">
+    <div class="section-label" id="s-cat">01_CATEGORIES</div>
+    <h2 data-ar-text="الفئات المسموح بها">Allowed categories</h2>
+    <p class="intro" data-ar-text="الأمثلة اقتراحات للبحث فقط. تأكدوا أن الجهة سعودية وأن لديها معلومات أمنية منشورة.">The examples are suggestions to research, not recommendations. Confirm the entity operates in KSA and has public security information before you commit.</p>
+    <div class="grid c3" id="cat-grid"></div>
+  </section>
+
+  <section class="section" id="compare" aria-labelledby="s-cmp">
+    <div class="section-label" id="s-cmp">02_COMPARISON_HELPER</div>
+    <h2 data-ar-text="مقارنة المرشحين">Compare candidates</h2>
+    <p class="intro" data-ar-text="لكل مرشح: هل توجد صفحة أمان؟ أسئلة شائعة؟ سياسة خصوصية؟ ملاحظات متجر التطبيقات؟ كلما زادت النقاط زادت الأدلة المتاحة.">For each candidate, tick what you could actually find. More ticks = more evidence for rubric criteria 6, 8 and 9 (current situation, authentication, customer policies).</p>
+    <form class="card no-print" id="add-cand" style="margin-bottom:1rem">
+      <div class="form-grid">
+        <label class="field"><span data-ar-text="اسم الجهة">Entity name</span><input type="text" name="name" required placeholder="e.g. Absher" data-ar-placeholder="مثال: أبشر"></label>
+        <label class="field"><span data-ar-text="الفئة">Category</span><select name="category" id="cand-cat"></select></label>
+        <label class="field"><span data-ar-text="الموقع">Website</span><input type="url" name="url" placeholder="https://"></label>
+        <div style="display:flex;align-items:flex-end"><button class="btn primary" type="submit" data-ar-text="إضافة للقائمة">Add to shortlist</button></div>
+      </div>
+    </form>
+    <div id="cand-table"></div>
+  </section>
+
+  <section class="section" aria-labelledby="s-tips">
+    <div class="section-label" id="s-tips">03_HOW_TO_CHOOSE</div>
+    <div class="grid c3">
+      <div class="card"><div class="item-header">IDX_01</div><h3 data-ar-text="أدلة كافية">Enough evidence</h3><p class="small" style="margin:0">You must analyse the current security situation, evaluate login and transaction authentication, and analyse customer-facing policies. Pick a service whose security page, FAQ and privacy policy you can actually read and screenshot.</p></div>
+      <div class="card"><div class="item-header">IDX_02</div><h3 data-ar-text="معيار مناسب">A matching standard</h3><p class="small" style="margin:0">Banking and payment gateways map cleanly to the SAMA Cyber Security Framework; government services to NCA ECC; every option handles personal data, so PDPL always applies.</p></div>
+      <div class="card"><div class="item-header">IDX_03</div><h3 data-ar-text="مراقبة سلبية فقط">Passive observation only</h3><p class="small" style="margin:0">Use public information and your own accounts. Never try to bypass controls, brute-force logins or scan systems you do not own: that is out of scope and may be illegal.</p></div>
+    </div>
+  </section>
+
+</main>
+<script src="../javascripts/data.js"></script>
+<script src="../javascripts/core.js"></script>
+<script src="../javascripts/pages/company.js"></script>
+</body>
+</html>

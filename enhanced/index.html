@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enhanced Approach &amp; CIA | CYS403 Project | SHOUG.TECH</title>
+  <meta name="description" content="Turn the top risks into an enhanced security approach and show how each proposal improves confidentiality, integrity and availability.">
+  <script>(function(){try{var d=document.documentElement,s=localStorage,t=s.getItem("shoug-theme")||"dark",l=s.getItem("shoug-lang")||"en",p=s.getItem("shoug-palette");d.setAttribute("data-theme",t);d.style.backgroundColor=t==="light"?"#f6f4fb":"#05020a";d.lang=l;d.dir=l==="ar"?"rtl":"ltr";if(p&&p!=="original")d.setAttribute("data-palette",p);}catch(e){}})();</script>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&family=Rajdhani:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../styles/main.css">
+</head>
+<body data-page="enhanced" data-root="../" data-crumb="Enhanced Approach &amp; CIA" data-crumb-ar="النهج المحسّن و CIA">
+<main id="content" class="content" tabindex="-1">
+
+  <section class="hero">
+    <div class="hero-top">
+      <p class="course-code">CYS<span>403</span></p>
+      <span class="status-tag" id="prop-tag">0 PROPOSALS</span>
+    </div>
+    <h1 data-ar-text="النهج الأمني المحسّن وثلاثية CIA">Enhanced Approach &amp; CIA Triad</h1>
+    <p class="lead" data-ar-text="المعياران 10 و 11: اقترحوا نهجًا أمنيًا محسّنًا يعالج المشكلات الحالية، وناقشوا كيف يحسّن السرية والسلامة والتوافر.">Rubric criteria 10 and 11: propose an enhanced security approach for the existing issues at <span class="js-company"></span>, and discuss how it improves confidentiality, integrity and availability.</p>
+    <div class="bracket-row">
+      <a class="btn bracket" href="#top-risks" data-ar-text="أعلى المخاطر">TOP RISKS</a>
+      <a class="btn bracket" href="#proposals" data-ar-text="المقترحات">PROPOSALS</a>
+      <a class="btn bracket" href="#cia" data-ar-text="لوحة CIA">CIA BOARD</a>
+    </div>
+  </section>
+
+  <section class="section" id="top-risks" aria-labelledby="s-tr">
+    <div class="section-label" id="s-tr">01_TOP_RISKS</div>
+    <h2 data-ar-text="أعلى المخاطر من السجل">Top risks from the register</h2>
+    <p class="intro" data-ar-text="مرتبة حسب الدرجة الأصلية. حوّلوا كل خطر مرتفع إلى مقترح تحسين.">Sorted by inherent score. Turn each high or critical risk into an improvement proposal.</p>
+    <div id="top-list"></div>
+  </section>
+
+  <section class="section" id="proposals" aria-labelledby="s-p">
+    <div class="section-label" id="s-p">02_PROPOSALS</div>
+    <h2 data-ar-text="المقترحات">Proposals</h2>
+    <div class="btn-row no-print" style="margin-bottom:1rem"><button type="button" class="btn primary" id="add-blank" data-ar-text="+ مقترح فارغ">+ Blank proposal</button></div>
+    <div id="prop-list"></div>
+  </section>
+
+  <section class="section" id="cia" aria-labelledby="s-c">
+    <div class="section-label" id="s-c">03_CIA_BOARD</div>
+    <h2 data-ar-text="لوحة السرية والسلامة والتوافر">Confidentiality / Integrity / Availability board</h2>
+    <p class="intro" data-ar-text="كل مقترح يظهر تحت الخصائص التي يحسّنها، مع شرح قبل وبعد.">Each proposal appears under every property it improves, with its before/after explanation. An empty column means your approach does not yet address that property.</p>
+    <div class="cia-board" id="cia-board"></div>
+  </section>
+
+  <section class="section" aria-labelledby="s-q">
+    <div class="section-label" id="s-q">04_DISCUSSION_PROMPTS</div>
+    <div class="grid c3">
+      <div class="card"><div class="item-header">C // CONFIDENTIALITY</div><p class="small" style="margin:0">Who could read data before, and who can after? Think MFA, encryption, masking, least privilege, awareness.</p></div>
+      <div class="card"><div class="item-header">I // INTEGRITY</div><p class="small" style="margin:0">Could data or transactions be altered without detection before? Think transaction signing, logging, change control, input validation.</p></div>
+      <div class="card"><div class="item-header">A // AVAILABILITY</div><p class="small" style="margin:0">How long would the service be down before, and after? Think DDoS protection, redundancy, backups, DRP/BCP (<a href="https://shoug-tech.com/academics/cybersecurity/cys403/slide-breakdowns/10-chapter-10-policies-framework-irp-drp-and-bcp/">Ch 10</a>).</p></div>
+    </div>
+  </section>
+
+</main>
+<script src="../javascripts/data.js"></script>
+<script src="../javascripts/core.js"></script>
+<script src="../javascripts/pages/enhanced.js"></script>
+</body>
+</html>
