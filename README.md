@@ -1,10 +1,51 @@
-# CYS403 Project Prep Hub
+# CYS403 Security Risk Assessment
 
-A static study site for a four-person group preparing, writing and presenting the **CYS403 Security Risk Management, Governance and Control** semester project. It shares the visual language of the SHOUG.TECH CTF Lab (zinc surfaces, a red accent, Space Grotesk headings, rounded cards and full-width bands), restyled around risk management: the home page hero is a live 5×5 heat map of your top risks, and green-to-red risk-level colours run through the site. All text is bilingual EN/AR.
+The public website for our **CYS403 Security Risk Management, Governance and Control** semester project: a security risk assessment of one digital service in Saudi Arabia, its risk management plan, and an enhanced security approach.
 
-It is plain HTML, CSS and vanilla JavaScript. There is no framework, no build step and no backend. All progress is stored in the browser's `localStorage`.
+Live at <https://risk-managment.shoug-tech.com>.
 
-> **Academic integrity:** the hub only helps you plan and track the work. The report text must be your own writing. Similarity above 5% scores zero.
+It is plain HTML, CSS and vanilla JavaScript. There is no framework, no build step and no backend. It is bilingual EN/AR and has light and dark themes.
+
+## Adding the content
+
+**All of the site's text lives in one file: [`javascripts/content.js`](javascripts/content.js).** Every page reads from it.
+
+- Anything left empty (`""`, `[]`, or `0` for scores) appears on the site as a dashed placeholder that says what goes there.
+- Long text goes in backticks, with a blank line between paragraphs.
+- Lists (issues, risks, measures, references…) start with blank entries: fill them in, copy an entry to add more, delete the ones you don't need.
+- Any text can be `{ en: "...", ar: "..." }` instead of a plain string if you want an Arabic version.
+- In a reference, wrap the title in `*asterisks*` to italicise it.
+- Put the report PDF and slides in a `files/` folder and set `links.report` / `links.slides` (for example `"files/report.pdf"`). The "Read the Report" buttons appear once a link is set.
+
+**Before sharing the site**, set `settings.showPlaceholders` to `false`. Placeholders, empty fields and empty sections are then hidden, so visitors only see finished content.
+
+Where each part of `content.js` appears:
+
+| Field | Page |
+| --- | --- |
+| `entity`, `summary.executive`, `summary.takeaways`, `summary.conclusion`, `links` | Overview (home) |
+| `summary.introduction`, `entity.description`, `context`, `findings` | Current Situation |
+| `risks`, `riskPlanNotes` | Risk Management Plan (and the home page heat map) |
+| `authentication` | Authentication & Confidentiality |
+| `policy` | Security Policies |
+| `approach` | Enhanced Approach |
+| `references` | References |
+| `team`, `course` | About, footer |
+
+Risk scores are `likelihood × impact` (each 1-5). Levels: Low 1-4, Medium 5-9, High 10-16, Critical 17-25. The heat map, statistics, component counts and risk reduction are all worked out from the scores you enter.
+
+## Pages
+
+| Path | Page |
+| --- | --- |
+| `/` | Overview: heat map, headline numbers, executive summary, top issues and risks, conclusion |
+| `/findings/` | Current Situation: introduction, company profile, operating context, major security issues, strengths and weaknesses |
+| `/risk-plan/` | Risk Management Plan: scoring method, control strategies, heat map, risks by IS component, risk register |
+| `/authentication/` | Authentication & Confidentiality: login, transaction and data-protection techniques with ratings |
+| `/policy/` | Security Policies: policies reviewed, standards used, guidance vs. standards |
+| `/approach/` | Enhanced Approach: proposed measures, CIA triad, implementation and monitoring |
+| `/references/` | References in APA 7 |
+| `/about/` | About: the brief, the two-phase methodology, scope, team, report and slides |
 
 ## Run locally
 
@@ -15,89 +56,31 @@ python3 -m http.server 8000
 
 On Windows, use `python -m http.server 8000`. Any static file server works.
 
-Opening `index.html` straight from disk (`file://`) mostly works. A local server is still recommended, because some browsers keep a separate `localStorage` for each `file://` page.
-
 ## Deploy
 
-The site is plain files that use relative links, so it works at a domain root and in a subfolder.
+The workflow in `.github/workflows/pages.yml` deploys to GitHub Pages on every push to `main` (or by hand from the *Actions* tab). It leaves PDFs in the repository root (the course brief and rubric) and this README out of the published site; a report PDF in `files/` is published.
 
-- **Cloudflare Pages:** create a project from this repo. Set the framework preset to *None*, leave the build command empty and set the output directory to `/`.
-- **GitHub Pages (live at <https://risk-managment.shoug-tech.com>):** deployed by the workflow in `.github/workflows/pages.yml` on every push to `main`. You can also run it by hand from the *Actions* tab with *Run workflow*.
-  1. Go to *Settings › Pages › Build and deployment › Source* and choose **GitHub Actions**.
-  2. In the same page, set *Custom domain* to `risk-managment.shoug-tech.com` and save. The `CNAME` file in the repo records the same domain.
-  3. Add a DNS record for the subdomain: **CNAME** `risk-managment` → `shoug-alomran.github.io`. If the DNS is on Cloudflare, set it to *DNS only* (grey cloud) until GitHub has issued the certificate.
-  4. Once the DNS check passes, tick **Enforce HTTPS**.
+First-time setup:
 
-## Pages
-
-| Path | Page |
-| --- | --- |
-| `/` | Overview: facts, alerts, deadline countdowns, overall progress, project log |
-| `/company/` | Choose a Company: nine categories, a comparison helper and lock-in |
-| `/rubric/` | Rubric Tracker: report /15 and presentation /10 with live totals |
-| `/team/` | Team & Timeline: member names, assignment matrix, plan from Week 6 to Week 14 |
-| `/report/` | Report Builder: required outline, page budget, formatting checklist, Word cheat sheet |
-| `/risk-plan/` | Risk Plan Workbench: risk register, 5×5 heat map, methodology checklist |
-| `/auth-evaluator/` | Authentication & Confidentiality worksheet |
-| `/policy/` | Policy & Standards analysis (NCA ECC, SAMA CSF, PDPL, ISO 27001/27002, NIST CSF) |
-| `/enhanced/` | Enhanced Approach & CIA board |
-| `/references/` | References Manager (APA 7, 20-30 counter, cited-in-text tracking) |
-| `/presentation/` | Slide plan, rehearsal timer, Q&A flashcards |
-| `/concepts/` | Concept cards and a self-check quiz |
-
-## Sharing progress (export / import)
-
-Each browser keeps its own copy of the data, so the group shares a JSON file.
-
-1. **Export:** open the **Sync** menu in the header and choose **Export JSON**, or use the button on the Overview page. This downloads `cys403-progress-YYYY-MM-DD.json`.
-2. Send the file to the group chat.
-3. **Import:** click **Import JSON** and choose the file. You then pick one of two options:
-   - **Merge** adds the file's risks, references, proposals and rehearsals to yours (items with the same ID are updated) and fills in the other answers. For any answer that exists in both copies, the file's value wins.
-   - **Replace** discards this browser's data and uses only the file.
-4. Agree that one member keeps the master copy. That person merges everyone's exports before each meeting and sends the result back.
-
-You can also export CSV files for Excel or Word:
-- **Risk register:** use *Export to CSV* on the Risk Plan page. The file includes every field, inherent and residual scores, and levels.
-- **References:** use *Export to CSV* on the References page. The file includes the formatted APA string and the in-text citation.
-
-On the References page, *Copy formatted list* copies the references as rich text. When you paste them into Word, the italics and the Times New Roman 12 hanging indent are kept.
-
-**Reset all** in the header's **Sync** menu erases this browser's data. Export a backup first.
-
-## Printing
-
-The checklists (Report Builder), risk register and heat map, rubric tables, policy matrix and team matrix all print cleanly on A4. The print stylesheet hides the navigation and switches to black on white. Use the **Print** buttons or your browser's print command.
-
-## Preferences
-
-These settings are stored separately from the project data:
-
-- `shoug-theme`: `dark` (default) or `light`
-- `shoug-lang`: `en` or `ar`. Arabic switches the page to `dir="rtl"`.
-
-Translatable elements carry a `data-ar-text` attribute. Headings, navigation, buttons and labels are fully translated. The longer guidance text stays in English.
-
-The site respects `prefers-reduced-motion`: the pulsing dots, the hero glow and the transitions are all disabled.
+1. *Settings › Pages › Build and deployment › Source*: choose **GitHub Actions**.
+2. On the same page, set *Custom domain* to `risk-managment.shoug-tech.com`. The `CNAME` file records the same domain.
+3. DNS: add **CNAME** `risk-managment` → `shoug-alomran.github.io`. On Cloudflare, keep it *DNS only* (grey cloud) until GitHub has issued the certificate.
+4. Once the DNS check passes, tick **Enforce HTTPS**.
 
 ## Project structure
 
 ```
-index.html              Overview
-<page>/index.html       One folder per page (clean URLs)
-styles/main.css         All styles, light/dark themes, RTL and print rules
-javascripts/data.js     Shared content: sections, rubrics, checklists, standards, timeline
-javascripts/core.js     Shell (header nav with dropdowns, mobile menu, footer, Contents
-                        button, Sync menu, deadline pill), theme, AR/EN,
-                        localStorage state, export/import, progress calculation
-javascripts/pages/*.js  Page-specific logic
+index.html                Overview
+<page>/index.html         One folder per page
+javascripts/content.js    ALL the project content (edit this)
+javascripts/site.js       Header, footer, theme, AR/EN, placeholder helpers, heat map
+javascripts/pages/*.js    Renders each page from content.js
+styles/main.css           Styles, light/dark themes, RTL and print rules
 favicon.svg
+og-image.png              Link-preview banner (1200×630) for social media
 ```
 
-All data lives under one `localStorage` key, `cys403-hub-v1`.
+## Notes
 
-## Content notes
-
-- The risk matrix uses score = likelihood × impact, with these levels: Low 1-4, Medium 5-9, High 10-16 and Critical 17-25. If your instructor gives a different matrix, use theirs and state it in the report.
-- The risk register is seeded with seven rows labelled **EXAMPLE**. *Delete examples* removes them, and examples do not count toward the six-component coverage check.
-- Check the current version of every standard on its official site before citing it. The summaries in the hub are only there to orient you.
-- The concept cards link to the chapter breakdowns at <https://shoug-tech.com/academics/cybersecurity/cys403/slide-breakdowns/>.
+- The site states that the work is an academic exercise based on public information and passive observation, and that it is not affiliated with the entity assessed. Keep it that way: do not publish anything obtained by testing the entity's systems.
+- The standards summaries on the Policy page are short orientations. Cite the current official version of each standard in the report.

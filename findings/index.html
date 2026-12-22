@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Current Security Situation | Security Risk Assessment</title>
+  <meta name="description" content="The entity, the context it operates in, and the major security issues identified from public information.">
+  <meta property="og:title" content="Current Security Situation | Security Risk Assessment">
+  <meta property="og:description" content="The entity, the context it operates in, and the major security issues identified from public information.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://risk-managment.shoug-tech.com/findings/">
+  <meta property="og:site_name" content="CYS403 Security Risk Assessment">
+  <meta property="og:image" content="https://risk-managment.shoug-tech.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CYS403 Security Risk Assessment: a 5 by 5 risk heat map showing risks moving from critical to medium after controls.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Current Security Situation | Security Risk Assessment">
+  <meta name="twitter:description" content="The entity, the context it operates in, and the major security issues identified from public information.">
+  <meta name="twitter:image" content="https://risk-managment.shoug-tech.com/og-image.png">
+  <meta name="theme-color" content="#09090b">
+  <link rel="canonical" href="https://risk-managment.shoug-tech.com/findings/">
+  <script>(function(){try{var d=document.documentElement,s=localStorage,t=s.getItem("shoug-theme")||"dark",l=s.getItem("shoug-lang")||"en";d.setAttribute("data-theme",t);d.style.backgroundColor=t==="light"?"#fafafa":"#09090b";d.lang=l;d.dir=l==="ar"?"rtl":"ltr";}catch(e){}})();</script>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../styles/main.css">
+</head>
+<body data-page="findings" data-root="../">
+<main id="content" class="content" tabindex="-1">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="eyebrow"><span class="dot"></span><span data-ar-text="التقييم · 01">Assessment · 01</span></p>
+    <h1 id="hero-title" data-ar-text="الوضع الأمني الحالي">Current Security Situation</h1>
+    <p class="lead" data-ar-text="كيف تعمل الجهة، والسياق الذي تعمل فيه، وأبرز المشكلات الأمنية التي حددناها من المعلومات المنشورة.">How <span class="js-entity"></span> operates, the context it works in, and the major security issues we identified from public information.</p>
+    <div class="hero-meta" id="hero-meta"></div>
+  </section>
+
+  <section class="section" id="intro" aria-labelledby="h-intro">
+    <div class="section-label" data-ar-text="المقدمة">Introduction</div>
+    <h2 id="h-intro" data-ar-text="المقدمة">Introduction</h2>
+    <div class="prose narrow" id="intro-text"></div>
+  </section>
+
+  <section class="section" id="profile" aria-labelledby="h-profile">
+    <div class="section-label" data-ar-text="الجهة">The entity</div>
+    <h2 id="h-profile" data-ar-text="نبذة عن الجهة">Company Profile</h2>
+    <div class="grid profile-grid"><div class="prose" id="profile-text"></div><div class="meta-panel" id="profile-facts"></div></div>
+  </section>
+
+  <section class="section" id="context" aria-labelledby="h-context">
+    <div class="section-label" data-ar-text="سياق العمل">Operating context</div>
+    <h2 id="h-context" data-ar-text="السياق الذي تعمل فيه">The Context It Operates In</h2>
+    <p class="intro" data-ar-text="تعتمد المخاطر الأمنية على البيئة المحيطة بالعمل، وليس على التقنية فقط.">Security risk depends on the environment around the operation, not only on its technology.</p>
+    <div class="grid c3" id="context-cards"></div>
+  </section>
+
+  <section class="section" id="overview" aria-labelledby="h-overview">
+    <div class="section-label" data-ar-text="الوضع الراهن">State of the art</div>
+    <h2 id="h-overview" data-ar-text="الأمن اليوم">Security Today</h2>
+    <div class="prose narrow" id="overview-text"></div>
+  </section>
+
+  <section class="section" id="issues" aria-labelledby="h-issues">
+    <div class="section-label" data-ar-text="النتائج">Findings</div>
+    <h2 id="h-issues" data-ar-text="أبرز المشكلات الأمنية">Major Security Issues</h2>
+    <div class="grid c2" id="issue-list"></div>
+  </section>
+
+  <section class="section" id="swot" aria-labelledby="h-swot">
+    <div class="section-label" data-ar-text="نقاط القوة والضعف">Strengths and weaknesses</div>
+    <h2 id="h-swot" data-ar-text="ما ينجح وما لا ينجح">What Works and What Does Not</h2>
+    <div class="grid c2"><div class="meta-panel"><div class="meta-head"><span data-ar-text="نقاط القوة">Strengths</span><span class="badge ok">+</span></div><ul class="plain-list" id="strengths"></ul></div><div class="meta-panel"><div class="meta-head"><span data-ar-text="نقاط الضعف">Weaknesses</span><span class="badge bad">−</span></div><ul class="plain-list" id="weaknesses"></ul></div></div>
+  </section>
+
+</main>
+<script src="../javascripts/content.js"></script>
+<script src="../javascripts/site.js"></script>
+<script src="../javascripts/pages/findings.js"></script>
+</body>
+</html>

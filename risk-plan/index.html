@@ -3,168 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Risk Plan Workbench | CYS403 Risk Lab</title>
-  <meta name="description" content="Risk register classified by the six information system components, automatic likelihood x impact scoring and a 5x5 heat map of inherent and residual risk.">
-  <script>(function(){try{var d=document.documentElement,s=localStorage,t=s.getItem("shoug-theme")||"dark",l=s.getItem("shoug-lang")||"en",p=s.getItem("shoug-palette");d.setAttribute("data-theme",t);d.style.backgroundColor=t==="light"?"#fafafa":"#09090b";d.lang=l;d.dir=l==="ar"?"rtl":"ltr";if(p&&p!=="original")d.setAttribute("data-palette",p);}catch(e){}})();</script>
+  <title>Risk Management Plan | Security Risk Assessment</title>
+  <meta name="description" content="Risks identified, classified by the six information system components, scored on a 5x5 matrix, treated with controls and re-scored for residual risk.">
+  <meta property="og:title" content="Risk Management Plan | Security Risk Assessment">
+  <meta property="og:description" content="Risks identified, classified by the six information system components, scored on a 5x5 matrix, treated with controls and re-scored for residual risk.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://risk-managment.shoug-tech.com/risk-plan/">
+  <meta property="og:site_name" content="CYS403 Security Risk Assessment">
+  <meta property="og:image" content="https://risk-managment.shoug-tech.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CYS403 Security Risk Assessment: a 5 by 5 risk heat map showing risks moving from critical to medium after controls.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Risk Management Plan | Security Risk Assessment">
+  <meta name="twitter:description" content="Risks identified, classified by the six information system components, scored on a 5x5 matrix, treated with controls and re-scored for residual risk.">
+  <meta name="twitter:image" content="https://risk-managment.shoug-tech.com/og-image.png">
+  <meta name="theme-color" content="#09090b">
+  <link rel="canonical" href="https://risk-managment.shoug-tech.com/risk-plan/">
+  <script>(function(){try{var d=document.documentElement,s=localStorage,t=s.getItem("shoug-theme")||"dark",l=s.getItem("shoug-lang")||"en";d.setAttribute("data-theme",t);d.style.backgroundColor=t==="light"?"#fafafa":"#09090b";d.lang=l;d.dir=l==="ar"?"rtl":"ltr";}catch(e){}})();</script>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="../styles/main.css">
 </head>
-<body data-page="risk-plan" data-root="../" data-crumb="Risk Plan" data-crumb-ar="خطة المخاطر">
+<body data-page="risk-plan" data-root="../">
 <main id="content" class="content" tabindex="-1">
 
-  <section class="hero">
-    <p class="eyebrow"><span class="dot"></span><span data-ar-text="البناء · الوحدة 05">BUILD · MODULE 05 · CENTREPIECE</span></p>
-    <h1 data-ar-text="منصة خطة إدارة المخاطر">Risk Management Plan Workbench</h1>
-    <p class="lead" data-ar-text="حددوا المخاطر وقيّموها وصنّفوها حسب مكونات نظام المعلومات الستة، واختاروا استراتيجية تحكم لكل خطر، ثم قيّموا الخطر المتبقي مقابل مصفوفة المخاطر المعتمدة.">Identify, assess and evaluate risks for <span class="js-company"></span>, classify each by the six information system components, recommend a control strategy and controls, then assess the residual risk against the approved risk matrix.</p>
-    <div class="bracket-row">
-      <a class="btn" href="../" data-ar-text="نظرة عامة">Overview</a>
-      <a class="btn" href="./" aria-current="page" data-ar-text="خطة المخاطر">Risk Plan</a>
-      <a class="btn" href="../report/" data-ar-text="التقرير">Report</a>
-      <a class="btn" href="../presentation/" data-ar-text="العرض">Presentation</a>
-    </div>
-    <div class="hero-meta"><span class="status-tag" id="risk-count-tag">0 RISKS</span></div>
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="eyebrow"><span class="dot"></span><span data-ar-text="التقييم · 02">Assessment · 02</span></p>
+    <h1 id="hero-title" data-ar-text="خطة إدارة المخاطر">Risk Management Plan</h1>
+    <p class="lead" data-ar-text="يُحدَّد كل خطر ويُصنَّف حسب مكون نظام المعلومات، ويُقيَّم على مصفوفة 5×5 للاحتمالية والأثر، ثم يُعالَج باستراتيجية تحكم ويُعاد تقييمه للخطر المتبقي.">Each risk is identified, classified by information system component, scored on a 5×5 likelihood × impact matrix, treated with a control strategy, and scored again for residual risk.</p>
+    <div class="hero-meta" id="hero-meta"></div>
   </section>
 
-  <div class="data-blocks" id="risk-stats"></div>
-  <div id="coverage"></div>
+  <div class="data-blocks" id="stats" role="list" aria-label="Risk plan at a glance"></div>
 
-  <section class="section" id="matrix" aria-labelledby="s-m" style="margin-top:2rem">
-    <div class="section-label" id="s-m">01_APPROVED_RISK_MATRIX</div>
-    <h2 data-ar-text="مصفوفة المخاطر المعتمدة">Approved risk matrix</h2>
-    <p class="intro" data-ar-text="درجة الخطر = الاحتمالية × الأثر (من 1 إلى 25). إذا أعطاكم المدرس مصفوفة مختلفة، استخدموا مصفوفته واذكروها في التقرير.">Risk score = likelihood × impact (1 to 25). If your instructor gives a different matrix, use theirs and state it in the report. This is the matrix the workbench applies:</p>
-    <div class="grid c4">
-      <div class="card"><span class="lvl low">LOW 1-4</span><p class="small" style="margin:.6rem 0 0" data-ar-text="قبول ومراقبة دورية.">Accept and monitor; review periodically.</p></div>
-      <div class="card"><span class="lvl medium">MEDIUM 5-9</span><p class="small" style="margin:.6rem 0 0" data-ar-text="معالجة عند جدوى التكلفة، أو قبول موثّق.">Mitigate where cost-effective, or accept with a documented owner.</p></div>
-      <div class="card"><span class="lvl high">HIGH 10-16</span><p class="small" style="margin:.6rem 0 0" data-ar-text="معالجة أو نقل مع خطة وموعد.">Mitigate or transfer, with a plan, owner and date.</p></div>
-      <div class="card"><span class="lvl critical">CRITICAL 17-25</span><p class="small" style="margin:.6rem 0 0" data-ar-text="إجراء فوري: تجنب أو معالجة.">Immediate action: avoid the activity or mitigate now.</p></div>
-    </div>
-    <div class="grid c2" style="margin-top:1rem">
-      <dl class="kv-list card">
-        <dt data-ar-text="الأثر">Impact</dt><dd>1 Insignificant · 2 Minor · 3 Moderate · 4 Major · 5 Severe</dd>
-        <dt data-ar-text="الاحتمالية">Likelihood</dt><dd>1 Rare · 2 Unlikely · 3 Possible · 4 Likely · 5 Almost certain</dd>
-      </dl>
-      <dl class="kv-list card">
-        <dt>Avoid / defend</dt><dd>Stop or redesign the activity so the threat cannot exploit it.</dd>
-        <dt>Transfer</dt><dd>Shift it to another party: insurance, outsourcing, contracts.</dd>
-        <dt>Mitigate</dt><dd>Reduce impact or likelihood with controls.</dd>
-        <dt>Accept</dt><dd>Informed decision to live with it; document why and monitor.</dd>
-      </dl>
-    </div>
+  <section class="section" id="method" aria-labelledby="h-method">
+    <div class="section-label" data-ar-text="المنهجية">Methodology</div>
+    <h2 id="h-method" data-ar-text="كيف قُيّمت المخاطر">How Risks Were Scored</h2>
+    <div class="grid c2"><div class="card"><div class="formula"><span data-ar-text="الخطر">Risk</span> = <span data-ar-text="الاحتمالية">Likelihood</span> × <span data-ar-text="الأثر">Impact</span></div><p class="small" data-ar-text="يُقيَّم كل من الاحتمالية والأثر من 1 إلى 5، فتكون الدرجة من 1 إلى 25، وتُقارن بمصفوفة المخاطر المعتمدة.">Likelihood and impact are each rated 1 to 5, giving a score from 1 to 25 that is compared with the approved risk matrix.</p><div id="levels"></div><div id="method-notes"></div></div><div class="grid strat-grid" id="strategies"></div></div>
   </section>
 
-  <section class="section" id="heatmap" aria-labelledby="s-h">
-    <div class="section-label" id="s-h">02_HEAT_MAP</div>
-    <h2 data-ar-text="مصفوفة الحرارة 5×5">5×5 likelihood × impact heat map</h2>
-    <p class="intro" data-ar-text="الدوائر الممتلئة = الخطر الأصلي، الدوائر المفرغة = الخطر المتبقي، والأسهم تظهر أثر الضوابط. اضغطوا على خلية لتصفية السجل.">Filled markers = inherent risk, hollow markers = residual risk after controls, arrows show the effect of treatment. Click or press Enter on a cell to filter the register to that cell.</p>
-    <div class="heatmap-wrap">
-      <div class="card heatmap" id="heatmap-svg"></div>
-      <div class="card">
-        <div class="item-header" data-ar-text="مفتاح الرسم">LEGEND</div>
-        <div class="legend" style="margin:.75rem 0 1rem">
-          <div class="row"><i style="background:var(--lvl-low)"></i> LOW 1-4</div>
-          <div class="row"><i style="background:var(--lvl-med)"></i> MEDIUM 5-9</div>
-          <div class="row"><i style="background:var(--lvl-high)"></i> HIGH 10-16</div>
-          <div class="row"><i style="background:var(--lvl-crit)"></i> CRITICAL 17-25</div>
-          <div class="row"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" style="fill:var(--text-primary)"/></svg> <span data-ar-text="الخطر الأصلي">Inherent</span></div>
-          <div class="row"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" style="fill:var(--bg-void);stroke:var(--text-primary);stroke-width:2"/></svg> <span data-ar-text="الخطر المتبقي">Residual</span></div>
-        </div>
-        <div class="item-header" data-ar-text="العرض">DISPLAY</div>
-        <div style="display:grid;gap:.4rem;margin-top:.5rem" class="no-print">
-          <label class="inline-check"><input type="checkbox" id="show-in" checked> <span data-ar-text="الأصلي">Inherent</span></label>
-          <label class="inline-check"><input type="checkbox" id="show-res" checked> <span data-ar-text="المتبقي">Residual</span></label>
-          <label class="inline-check"><input type="checkbox" id="show-arrows" checked> <span data-ar-text="الأسهم">Arrows</span></label>
-        </div>
-        <div id="cell-filter" style="margin-top:1rem"></div>
-      </div>
-    </div>
+  <section class="section" id="heatmap" aria-labelledby="h-heatmap">
+    <div class="section-label" data-ar-text="مصفوفة المخاطر">Heat map</div>
+    <h2 id="h-heatmap" data-ar-text="قبل المعالجة وبعدها">Before and After Treatment</h2>
+    <p class="intro" data-ar-text="العلامات الممتلئة تُظهر الخطر قبل الضوابط، والمفرغة تُظهره بعد الضوابط.">Filled markers show each risk before controls (inherent); hollow markers show it after controls (residual).</p>
+    <div class="heatmap-wrap"><div class="card heatmap" id="heatmap-svg"></div><div class="card legend" id="heat-legend"></div></div>
   </section>
 
-  <section class="section" id="register" aria-labelledby="s-reg">
-    <div class="section-label" id="s-reg">03_RISK_REGISTER</div>
-    <h2 data-ar-text="سجل المخاطر">Risk register</h2>
-    <p class="print-only">Risk register: <span class="js-company"></span></p>
-    <div class="btn-row no-print" style="margin-bottom:1rem">
-      <button type="button" class="btn primary" id="add-risk" data-ar-text="+ إضافة خطر">+ Add risk</button>
-      <button type="button" class="btn" id="export-csv" data-ar-text="تصدير CSV">Export to CSV</button>
-      <button type="button" class="btn" data-action="print" data-ar-text="طباعة">Print</button>
-      <button type="button" class="btn ghost danger" id="del-examples" data-ar-text="حذف الأمثلة">Delete examples</button>
-      <button type="button" class="btn ghost" id="restore-examples" data-ar-text="استعادة الأمثلة">Restore examples</button>
-    </div>
-    <div class="filter-bar no-print" id="comp-filter" role="group" aria-label="Filter by component"></div>
-    <label class="field no-print" style="max-width:360px;margin-bottom:1rem"><span data-ar-text="بحث">Search</span><input type="search" id="risk-search" placeholder="asset, threat, control…" data-ar-placeholder="أصل، تهديد، ضابط…"></label>
-    <div id="risk-table"></div>
+  <section class="section" id="components" aria-labelledby="h-components">
+    <div class="section-label" data-ar-text="مكونات نظم المعلومات الستة">Six IS components</div>
+    <h2 id="h-components" data-ar-text="المخاطر حسب مكونات نظام المعلومات">Risks by Information System Component</h2>
+    <div class="grid c3" id="component-cards"></div>
   </section>
 
-  <section class="section" id="method" aria-labelledby="s-meth">
-    <div class="section-label" id="s-meth">04_METHODOLOGY_CHECKLIST</div>
-    <h2 data-ar-text="منهجية إدارة المخاطر الأمنية">Security risk management methodology</h2>
-    <p class="intro" data-ar-text="من مواصفات المشروع. علّموا كل خطوة عند تغطيتها في التقرير.">From the project specification. Tick each step once it is covered in the report.</p>
-    <div class="grid c2">
-      <div><h3>A) Threat and Risk Assessment</h3><ul class="checklist" id="method-a"></ul></div>
-      <div><h3>B) Risk Mitigation</h3><ul class="checklist" id="method-b"></ul></div>
-    </div>
-    <p class="small" style="margin-top:1rem">Study links: <a href="https://shoug-tech.com/academics/cybersecurity/cys403/slide-breakdowns/04-chapter-4-risk-management-lifecycle/">Ch 4 lifecycle</a> · <a href="https://shoug-tech.com/academics/cybersecurity/cys403/slide-breakdowns/06-chapter-6-performing-risk-assessment/">Ch 6 performing risk assessment</a> · <a href="https://shoug-tech.com/academics/cybersecurity/cys403/slide-breakdowns/07-chapter-7-risk-control-and-mitigation/">Ch 7 risk control and mitigation</a></p>
+  <section class="section" id="register" aria-labelledby="h-register">
+    <div class="section-label" data-ar-text="سجل المخاطر">Risk register</div>
+    <h2 id="h-register" data-ar-text="سجل المخاطر">Risk Register</h2>
+    <div class="filter-bar" id="filters" role="group" aria-label="Filter by component"></div><div class="table-wrap"><table class="data register"><thead><tr><th>ID</th><th data-ar-text="الخطر">Risk</th><th data-ar-text="الأصلي">Inherent</th><th data-ar-text="الاستراتيجية والضوابط">Strategy &amp; controls</th><th data-ar-text="المتبقي">Residual</th><th data-ar-text="القرار">Decision</th></tr></thead><tbody id="register-body"></tbody></table></div>
   </section>
-
-  <dialog id="risk-dialog" aria-labelledby="risk-dialog-title">
-    <form id="risk-form" method="dialog">
-      <div class="dialog-head">
-        <h3 id="risk-dialog-title">Risk</h3>
-        <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
-      </div>
-      <div class="dialog-body">
-        <fieldset><legend data-ar-text="1. التحديد">1. Identify</legend>
-          <div class="form-grid">
-            <label class="field"><span data-ar-text="مكوّن نظام المعلومات">IS component</span><select name="component" required id="f-component"></select></label>
-            <label class="field"><span data-ar-text="الأصل">Asset</span><input type="text" name="asset" required placeholder="e.g. customer login" data-ar-placeholder="مثال: تسجيل دخول العملاء"></label>
-            <label class="field span-2"><span data-ar-text="التهديد">Threat</span><input type="text" name="threat" required placeholder="What could happen?"></label>
-            <label class="field span-2"><span data-ar-text="السبب">Cause</span><input type="text" name="cause" placeholder="Why could it happen? (threat agent, motive, trigger)"></label>
-            <label class="field span-2"><span data-ar-text="الثغرة">Vulnerability</span><input type="text" name="vulnerability" placeholder="Which weakness would it exploit?"></label>
-            <div class="field span-all"><span data-ar-text="خاصية CIA المتأثرة">CIA property affected</span>
-              <div class="btn-row" style="text-transform:none;letter-spacing:0">
-                <label class="inline-check"><input type="checkbox" name="cia_c"> Confidentiality</label>
-                <label class="inline-check"><input type="checkbox" name="cia_i"> Integrity</label>
-                <label class="inline-check"><input type="checkbox" name="cia_a"> Availability</label>
-              </div></div>
-          </div>
-        </fieldset>
-        <fieldset><legend data-ar-text="2. التقييم">2. Assess (inherent)</legend>
-          <div class="form-grid">
-            <label class="field"><span data-ar-text="الأثر">Impact 1-5</span><select name="impact" required class="sel-i"></select></label>
-            <label class="field"><span data-ar-text="الاحتمالية">Likelihood 1-5</span><select name="likelihood" required class="sel-l"></select></label>
-            <div class="field"><span data-ar-text="الدرجة">Score / level</span><output id="f-inherent" class="mono" style="padding-top:.4rem">—</output></div>
-          </div>
-        </fieldset>
-        <fieldset><legend data-ar-text="3. التحكم">3. Control</legend>
-          <div class="form-grid">
-            <label class="field"><span data-ar-text="استراتيجية التحكم">Control strategy</span><select name="strategy" id="f-strategy"></select></label>
-            <label class="field"><span data-ar-text="المسؤول">Owner</span><select name="owner" id="f-owner"></select></label>
-            <label class="field span-all"><span data-ar-text="الضوابط المحددة">Specific controls</span><textarea name="controls" placeholder="One control per line, e.g. enforce app-based MFA for new devices"></textarea></label>
-          </div>
-        </fieldset>
-        <fieldset><legend data-ar-text="4. الخطر المتبقي">4. Residual risk</legend>
-          <div class="form-grid">
-            <label class="field"><span data-ar-text="الأثر المتبقي">Residual impact</span><select name="rImpact" class="sel-i"></select></label>
-            <label class="field"><span data-ar-text="الاحتمالية المتبقية">Residual likelihood</span><select name="rLikelihood" class="sel-l"></select></label>
-            <div class="field"><span data-ar-text="المستوى المتبقي">Residual level</span><output id="f-residual" class="mono" style="padding-top:.4rem">—</output></div>
-            <label class="field"><span data-ar-text="قرار الخطر المتبقي">Residual decision</span><select name="decision" id="f-decision"></select></label>
-          </div>
-          <p class="small muted" style="margin:.75rem 0 0" id="f-hint"></p>
-        </fieldset>
-      </div>
-      <div class="dialog-foot">
-        <button type="button" class="btn ghost" data-close data-ar-text="إلغاء">Cancel</button>
-        <button type="submit" class="btn primary" data-ar-text="حفظ">Save risk</button>
-      </div>
-    </form>
-  </dialog>
 
 </main>
-<script src="../javascripts/data.js"></script>
-<script src="../javascripts/core.js"></script>
+<script src="../javascripts/content.js"></script>
+<script src="../javascripts/site.js"></script>
 <script src="../javascripts/pages/risk-plan.js"></script>
 </body>
 </html>

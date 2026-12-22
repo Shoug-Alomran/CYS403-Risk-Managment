@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Authentication & Confidentiality | Security Risk Assessment</title>
+  <meta name="description" content="An evaluation of the login and transaction authentication techniques and the data confidentiality techniques used by the entity.">
+  <meta property="og:title" content="Authentication & Confidentiality | Security Risk Assessment">
+  <meta property="og:description" content="An evaluation of the login and transaction authentication techniques and the data confidentiality techniques used by the entity.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://risk-managment.shoug-tech.com/authentication/">
+  <meta property="og:site_name" content="CYS403 Security Risk Assessment">
+  <meta property="og:image" content="https://risk-managment.shoug-tech.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CYS403 Security Risk Assessment: a 5 by 5 risk heat map showing risks moving from critical to medium after controls.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Authentication & Confidentiality | Security Risk Assessment">
+  <meta name="twitter:description" content="An evaluation of the login and transaction authentication techniques and the data confidentiality techniques used by the entity.">
+  <meta name="twitter:image" content="https://risk-managment.shoug-tech.com/og-image.png">
+  <meta name="theme-color" content="#09090b">
+  <link rel="canonical" href="https://risk-managment.shoug-tech.com/authentication/">
+  <script>(function(){try{var d=document.documentElement,s=localStorage,t=s.getItem("shoug-theme")||"dark",l=s.getItem("shoug-lang")||"en";d.setAttribute("data-theme",t);d.style.backgroundColor=t==="light"?"#fafafa":"#09090b";d.lang=l;d.dir=l==="ar"?"rtl":"ltr";}catch(e){}})();</script>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../styles/main.css">
+</head>
+<body data-page="authentication" data-root="../">
+<main id="content" class="content" tabindex="-1">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="eyebrow"><span class="dot"></span><span data-ar-text="التقييم · 03">Assessment · 03</span></p>
+    <h1 id="hero-title" data-ar-text="المصادقة والسرية">Authentication &amp; Confidentiality</h1>
+    <p class="lead" data-ar-text="كيف تتحقق الجهة من المستخدمين عند تسجيل الدخول وعند إجراء المعاملات، وكيف تحافظ على سرية بياناتهم، بناءً على الوثائق المنشورة وحساباتنا كعملاء.">How <span class="js-entity"></span> verifies users when they log in and when they make transactions, and how it keeps their data confidential, evaluated from public documentation and our own customer accounts.</p>
+    <div class="hero-meta" id="hero-meta"></div>
+  </section>
+
+  <div class="data-blocks" id="stats" role="list" aria-label="Evaluation at a glance"></div>
+
+  <section class="section" id="auth-summary" aria-labelledby="h-auth-summary">
+    <div class="section-label" data-ar-text="نظرة عامة">Overview</div>
+    <h2 id="h-auth-summary" data-ar-text="تقييمنا">Our Evaluation</h2>
+    <div class="prose narrow" id="auth-summary-text"></div><div class="rating-key" id="rating-key"></div>
+  </section>
+
+  <section class="section" id="login" aria-labelledby="h-login">
+    <div class="section-label" data-ar-text="تسجيل الدخول">Login</div>
+    <h2 id="h-login" data-ar-text="المصادقة عند تسجيل الدخول">Login Authentication</h2>
+    <p class="intro" data-ar-text="كيف يثبت العملاء هويتهم عند تسجيل الدخول.">How customers prove who they are when they sign in.</p>
+    <div id="login-table"></div>
+  </section>
+
+  <section class="section" id="transactions" aria-labelledby="h-transactions">
+    <div class="section-label" data-ar-text="المعاملات">Transactions</div>
+    <h2 id="h-transactions" data-ar-text="مصادقة المعاملات">Transaction Authentication</h2>
+    <p class="intro" data-ar-text="كيف تُؤكَّد العمليات الحساسة مثل الدفع أو تغيير بيانات الحساب.">How sensitive actions such as payments or account changes are confirmed.</p>
+    <div id="transactions-table"></div>
+  </section>
+
+  <section class="section" id="confidentiality" aria-labelledby="h-confidentiality">
+    <div class="section-label" data-ar-text="حماية البيانات">Data protection</div>
+    <h2 id="h-confidentiality" data-ar-text="سرية البيانات">Data Confidentiality</h2>
+    <p class="intro" data-ar-text="كيف تُحمى بيانات العملاء أثناء النقل والتخزين وعلى الشاشة.">How customer data is protected in transit, at rest and on screen.</p>
+    <div id="confidentiality-table"></div>
+  </section>
+
+  <div class="note"><strong data-ar-text="المنهج">Method</strong><span data-ar-text="ملاحظة غير تدخلية فقط: وثائق منشورة وحساباتنا الخاصة. لم نختبر القفل ولم نخمّن كلمات مرور ولم نعترض أي حركة بيانات.">Passive observation only: published documentation and our own accounts. We did not test lockouts, guess passwords, intercept traffic or try to bypass any control.</span></div>
+
+</main>
+<script src="../javascripts/content.js"></script>
+<script src="../javascripts/site.js"></script>
+<script src="../javascripts/pages/authentication.js"></script>
+</body>
+</html>

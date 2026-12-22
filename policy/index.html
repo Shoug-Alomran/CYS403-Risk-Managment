@@ -3,65 +3,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Policy &amp; Standards | CYS403 Risk Lab</title>
-  <meta name="description" content="Review the company's customer security guidance and map it to NCA ECC, SAMA CSF, PDPL, ISO/IEC 27001/27002 and NIST CSF.">
-  <script>(function(){try{var d=document.documentElement,s=localStorage,t=s.getItem("shoug-theme")||"dark",l=s.getItem("shoug-lang")||"en",p=s.getItem("shoug-palette");d.setAttribute("data-theme",t);d.style.backgroundColor=t==="light"?"#fafafa":"#09090b";d.lang=l;d.dir=l==="ar"?"rtl":"ltr";if(p&&p!=="original")d.setAttribute("data-palette",p);}catch(e){}})();</script>
+  <title>Security Policies | Security Risk Assessment</title>
+  <meta name="description" content="An analysis of the security policies and guidelines the entity gives its customers, measured against recognised security standards.">
+  <meta property="og:title" content="Security Policies | Security Risk Assessment">
+  <meta property="og:description" content="An analysis of the security policies and guidelines the entity gives its customers, measured against recognised security standards.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://risk-managment.shoug-tech.com/policy/">
+  <meta property="og:site_name" content="CYS403 Security Risk Assessment">
+  <meta property="og:image" content="https://risk-managment.shoug-tech.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CYS403 Security Risk Assessment: a 5 by 5 risk heat map showing risks moving from critical to medium after controls.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Security Policies | Security Risk Assessment">
+  <meta name="twitter:description" content="An analysis of the security policies and guidelines the entity gives its customers, measured against recognised security standards.">
+  <meta name="twitter:image" content="https://risk-managment.shoug-tech.com/og-image.png">
+  <meta name="theme-color" content="#09090b">
+  <link rel="canonical" href="https://risk-managment.shoug-tech.com/policy/">
+  <script>(function(){try{var d=document.documentElement,s=localStorage,t=s.getItem("shoug-theme")||"dark",l=s.getItem("shoug-lang")||"en";d.setAttribute("data-theme",t);d.style.backgroundColor=t==="light"?"#fafafa":"#09090b";d.lang=l;d.dir=l==="ar"?"rtl":"ltr";}catch(e){}})();</script>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="../styles/main.css">
 </head>
-<body data-page="policy" data-root="../" data-crumb="Policy &amp; Standards" data-crumb-ar="السياسات والمعايير">
+<body data-page="policy" data-root="../">
 <main id="content" class="content" tabindex="-1">
 
-  <section class="hero">
-    <p class="eyebrow"><span class="dot"></span><span data-ar-text="البناء · الوحدة 07">BUILD · MODULE 07 · RUBRIC CRITERION 9</span></p>
-    <h1 data-ar-text="تحليل السياسات والمعايير">Policy &amp; Standards Analysis</h1>
-    <p class="lead" data-ar-text="المعيار 9: تحليل السياسات والإرشادات الأمنية التي تقدمها الشركة لعملائها مقابل معايير الأمن السعودية والدولية.">Rubric criterion 9: analyse the security policies and guidelines <span class="js-company"></span> gives its customers against Saudi and international security standards.</p>
-    <div class="bracket-row">
-      <a class="btn" href="#guidance" data-ar-text="الإرشادات">Guidance</a>
-      <a class="btn" href="#standards" data-ar-text="المعايير">Standards</a>
-      <a class="btn" href="#matrix" data-ar-text="المصفوفة">Matrix</a>
-      <button type="button" class="btn" data-action="print" data-ar-text="طباعة">Print</button>
-    </div>
-    <div class="hero-meta"><span class="status-tag" id="pol-tag">0/5 REVIEWED</span></div>
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="eyebrow"><span class="dot"></span><span data-ar-text="التقييم · 04">Assessment · 04</span></p>
+    <h1 id="hero-title" data-ar-text="السياسات والإرشادات الأمنية">Security Policies &amp; Guidelines</h1>
+    <p class="lead" data-ar-text="هل تتبع السياسات والإرشادات الأمنية التي تقدمها الجهة لعملائها المعايير الأمنية المعترف بها.">Whether the security policies and guidance <span class="js-entity"></span> gives its customers follow recognised security standards.</p>
+    <div class="hero-meta" id="hero-meta"></div>
   </section>
 
-  <div class="alert-banner info" role="note"><span class="tag">VERIFY_FIRST</span><p data-ar-text="تحققوا من الإصدار الحالي لكل معيار على موقعه الرسمي قبل الاستشهاد به. الأوصاف هنا ملخصات للتوجيه فقط.">Verify the current version of each standard on its official site before citing it. The descriptions here are orientation summaries, not citable text: quote and reference the official document.</p></div>
+  <div class="data-blocks" id="stats" role="list" aria-label="Policy analysis at a glance"></div>
 
-  <section class="section" id="guidance" aria-labelledby="s-g" style="margin-top:2rem">
-    <div class="section-label" id="s-g">01_CUSTOMER_GUIDANCE_REVIEW</div>
-    <h2 data-ar-text="مراجعة إرشادات العملاء">Customer security guidance review</h2>
-    <p class="intro" data-ar-text="لكل عنصر: هل تنشره الشركة؟ أين؟ ما جودته؟ ما الفجوة؟ وبأي معيار يرتبط؟">For each item: does the company publish it, where, how good is it, what is missing, and which standards does it relate to?</p>
-    <div class="grid c2" id="guidance-list"></div>
+  <section class="section" id="policy-summary" aria-labelledby="h-policy-summary">
+    <div class="section-label" data-ar-text="نظرة عامة">Overview</div>
+    <h2 id="h-policy-summary" data-ar-text="تحليلنا">Our Analysis</h2>
+    <div class="prose narrow" id="policy-summary-text"></div>
   </section>
 
-  <section class="section" id="standards" aria-labelledby="s-s">
-    <div class="section-label" id="s-s">02_STANDARDS</div>
-    <h2 data-ar-text="المعايير المرجعية">Reference standards</h2>
-    <div class="grid c2" id="standards-list"></div>
+  <section class="section" id="documents" aria-labelledby="h-documents">
+    <div class="section-label" data-ar-text="المصادر">Sources</div>
+    <h2 id="h-documents" data-ar-text="السياسات التي راجعناها">Policies Reviewed</h2>
+    <div class="grid c2" id="doc-cards"></div>
   </section>
 
-  <section class="section" id="matrix" aria-labelledby="s-mx">
-    <div class="section-label" id="s-mx">03_MAPPING_MATRIX</div>
-    <h2 data-ar-text="مصفوفة الربط">Mapping matrix</h2>
-    <p class="intro" data-ar-text="جدول جاهز لإعادة بنائه في التقرير (بكلماتكم).">A summary table you can rebuild in the report (in your own words).</p>
-    <div id="matrix-table"></div>
+  <section class="section" id="standards" aria-labelledby="h-standards">
+    <div class="section-label" data-ar-text="المعايير">Benchmarks</div>
+    <h2 id="h-standards" data-ar-text="المعايير المستخدمة للمقارنة">Standards Used as the Benchmark</h2>
+    <div class="grid c3" id="standard-cards"></div>
   </section>
 
-  <section class="section" aria-labelledby="s-t">
-    <div class="section-label" id="s-t">04_ANALYSIS_TIPS</div>
-    <div class="grid c3">
-      <div class="card"><div class="item-header">IDX_01</div><h3 data-ar-text="قارنوا لا تصفوا">Compare, don't describe</h3><p class="small" style="margin:0">"The privacy notice lists purposes and sharing but does not explain how long data is kept, an element the PDPL expects a privacy policy to cover (cite the exact article)" is analysis. Copying the policy is not.</p></div>
-      <div class="card"><div class="item-header">IDX_02</div><h3 data-ar-text="المعيار المناسب">The right standard</h3><p class="small" style="margin:0">Banks and payment providers: SAMA CSF. Government services: NCA ECC. Personal data: PDPL for everyone. ISO 27001/27002 and NIST CSF give the international benchmark.</p></div>
-      <div class="card"><div class="item-header">IDX_03</div><h3 data-ar-text="من الفجوة إلى التوصية">Gap to recommendation</h3><p class="small" style="margin:0">Every gap you find is input for the <a href="../enhanced/">enhanced approach</a> and possibly a new risk in the <a href="../risk-plan/">register</a>. Study: <a href="https://shoug-tech.com/academics/cybersecurity/cys403/slide-breakdowns/09-chapter-9-cybersecurity-policies/">Ch 9 Cybersecurity Policies</a>.</p></div>
-    </div>
+  <section class="section" id="assessment" aria-labelledby="h-assessment">
+    <div class="section-label" data-ar-text="التقييم">Assessment</div>
+    <h2 id="h-assessment" data-ar-text="الإرشادات مقابل المعايير">Guidance vs. Standards</h2>
+    <div class="table-wrap"><table class="data"><thead><tr><th data-ar-text="المجال">Area</th><th data-ar-text="ما تقدمه الجهة">What the entity provides</th><th data-ar-text="ما يتطلبه المعيار">What the standard expects</th><th data-ar-text="الحالة">Status</th></tr></thead><tbody id="assessment-body"></tbody></table></div>
   </section>
 
 </main>
-<script src="../javascripts/data.js"></script>
-<script src="../javascripts/core.js"></script>
+<script src="../javascripts/content.js"></script>
+<script src="../javascripts/site.js"></script>
 <script src="../javascripts/pages/policy.js"></script>
 </body>
 </html>

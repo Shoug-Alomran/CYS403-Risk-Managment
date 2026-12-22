@@ -3,84 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>References Manager | CYS403 Risk Lab</title>
-  <meta name="description" content="Collect 20-30 references, auto-format them in APA 7, track in-text citations and copy the formatted list.">
-  <script>(function(){try{var d=document.documentElement,s=localStorage,t=s.getItem("shoug-theme")||"dark",l=s.getItem("shoug-lang")||"en",p=s.getItem("shoug-palette");d.setAttribute("data-theme",t);d.style.backgroundColor=t==="light"?"#fafafa":"#09090b";d.lang=l;d.dir=l==="ar"?"rtl":"ltr";if(p&&p!=="original")d.setAttribute("data-palette",p);}catch(e){}})();</script>
+  <title>References | Security Risk Assessment</title>
+  <meta name="description" content="Sources cited in the security risk assessment, in APA 7th edition style.">
+  <meta property="og:title" content="References | Security Risk Assessment">
+  <meta property="og:description" content="Sources cited in the security risk assessment, in APA 7th edition style.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://risk-managment.shoug-tech.com/references/">
+  <meta property="og:site_name" content="CYS403 Security Risk Assessment">
+  <meta property="og:image" content="https://risk-managment.shoug-tech.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CYS403 Security Risk Assessment: a 5 by 5 risk heat map showing risks moving from critical to medium after controls.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="References | Security Risk Assessment">
+  <meta name="twitter:description" content="Sources cited in the security risk assessment, in APA 7th edition style.">
+  <meta name="twitter:image" content="https://risk-managment.shoug-tech.com/og-image.png">
+  <meta name="theme-color" content="#09090b">
+  <link rel="canonical" href="https://risk-managment.shoug-tech.com/references/">
+  <script>(function(){try{var d=document.documentElement,s=localStorage,t=s.getItem("shoug-theme")||"dark",l=s.getItem("shoug-lang")||"en";d.setAttribute("data-theme",t);d.style.backgroundColor=t==="light"?"#fafafa":"#09090b";d.lang=l;d.dir=l==="ar"?"rtl":"ltr";}catch(e){}})();</script>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="../styles/main.css">
 </head>
-<body data-page="references" data-root="../" data-crumb="References" data-crumb-ar="المراجع">
+<body data-page="references" data-root="../">
 <main id="content" class="content" tabindex="-1">
 
-  <section class="hero">
-    <p class="eyebrow"><span class="dot"></span><span data-ar-text="البناء · الوحدة 09">BUILD · MODULE 09</span></p>
-    <h1 data-ar-text="إدارة المراجع">References Manager</h1>
-    <p class="lead" data-ar-text="المطلوب من 20 إلى 30 مرجعًا، وكل مرجع يجب الاستشهاد به داخل النص. التنسيق التلقائي بنمط APA 7.">The report needs 20 to 30 references, and every one must be cited in the text. Entries are auto-formatted in APA 7 and sorted alphabetically.</p>
-    <div class="bracket-row">
-      <a class="btn" href="#add" data-ar-text="إضافة">Add</a>
-      <a class="btn" href="#list" data-ar-text="القائمة">List</a>
-      <button type="button" class="btn" id="copy-all-top" data-ar-text="نسخ الكل">Copy All</button>
-    </div>
-    <div class="hero-meta"><span class="status-tag" id="ref-tag">0 / 20-30</span></div>
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="eyebrow"><span class="dot"></span><span data-ar-text="المصادر">Sources</span></p>
+    <h1 id="hero-title" data-ar-text="المراجع">References</h1>
+    <p class="lead" data-ar-text="المصادر المستشهد بها في التقرير، مرتبة بأسلوب APA الإصدار السابع.">The sources cited in the report, listed in APA 7th edition style.</p>
+    <div class="hero-meta" id="hero-meta"></div>
   </section>
 
-  <div class="data-blocks" id="ref-stats"></div>
-  <div id="ref-alert"></div>
-
-  <section class="section no-print" id="add" aria-labelledby="s-a" style="margin-top:2rem">
-    <div class="section-label" id="s-a">01_ADD_REFERENCE</div>
-    <h2 id="form-title" data-ar-text="إضافة مرجع">Add a reference</h2>
-    <form class="card" id="ref-form">
-      <div class="form-grid">
-        <label class="field"><span data-ar-text="النوع">Type</span>
-          <select name="type">
-            <option value="web">Web page</option>
-            <option value="journal">Journal article</option>
-            <option value="book">Book</option>
-            <option value="report">Report / standard</option>
-            <option value="news">News article</option>
-          </select></label>
-        <label class="field span-2"><span data-ar-text="المؤلف">Author(s) or organisation</span><input type="text" name="author" placeholder="Surname, A. A., &amp; Surname, B. B.  or  National Cybersecurity Authority"></label>
-        <label class="field"><span data-ar-text="السنة">Year</span><input type="text" name="year" placeholder="2024 or n.d." inputmode="numeric"></label>
-        <label class="field span-all"><span data-ar-text="العنوان">Title</span><input type="text" name="title" required></label>
-        <label class="field span-2"><span data-ar-text="المصدر">Source (site, journal, publisher)</span><input type="text" name="source"></label>
-        <label class="field"><span data-ar-text="تاريخ الاطلاع">Accessed</span><input type="date" name="accessed"></label>
-        <label class="field span-all"><span>URL / DOI</span><input type="text" name="url" placeholder="https://…"></label>
-      </div>
-      <p class="small muted" style="margin:.75rem 0 0" id="preview-wrap"><span class="mono">PREVIEW:</span> <span id="preview">—</span></p>
-      <div class="btn-row" style="margin-top:1rem">
-        <button type="submit" class="btn primary" id="ref-submit" data-ar-text="إضافة">Add reference</button>
-        <button type="button" class="btn ghost hidden" id="ref-cancel" data-ar-text="إلغاء التعديل">Cancel edit</button>
-      </div>
-    </form>
-  </section>
-
-  <section class="section" id="list" aria-labelledby="s-l">
-    <div class="section-label" id="s-l">02_REFERENCE_LIST</div>
-    <h2 data-ar-text="قائمة المراجع">Reference list</h2>
-    <div class="btn-row no-print" style="margin-bottom:1rem">
-      <button type="button" class="btn" id="copy-all" data-ar-text="نسخ القائمة المنسقة">Copy formatted list</button>
-      <button type="button" class="btn" id="export-csv" data-ar-text="تصدير CSV">Export to CSV</button>
-      <button type="button" class="btn" data-action="print" data-ar-text="طباعة">Print</button>
-    </div>
-    <div id="ref-list"></div>
-  </section>
-
-  <section class="section" aria-labelledby="s-t">
-    <div class="section-label" id="s-t">03_APA_NOTES</div>
-    <div class="grid c3">
-      <div class="card"><div class="item-header">IDX_01</div><h3 data-ar-text="داخل النص">In-text</h3><p class="small" style="margin:0">Cite as (Author, Year), e.g. (National Cybersecurity Authority, 2024). Two authors: (Surname &amp; Surname, Year); three or more: (Surname et al., Year).</p></div>
-      <div class="card"><div class="item-header">IDX_02</div><h3 data-ar-text="تحقق">Check before submitting</h3><p class="small" style="margin:0">The formatter covers the common cases. Check capitalisation (sentence case for article titles), DOIs, and that the source is not repeated when it equals the author.</p></div>
-      <div class="card"><div class="item-header">IDX_03</div><h3 data-ar-text="مصادر جيدة">Good sources</h3><p class="small" style="margin:0">The company's own security, privacy and FAQ pages; official standards (NCA, SAMA, SDAIA, ISO, NIST); peer-reviewed articles; reputable news on incidents. Avoid unsourced blogs.</p></div>
-    </div>
+  <section class="section" id="ref-list" aria-labelledby="h-ref-list">
+    <div class="section-label" data-ar-text="قائمة المراجع">Bibliography</div>
+    <h2 id="h-ref-list" data-ar-text="الأعمال المستشهد بها">Works Cited</h2>
+    <ol class="ref-list" id="refs"></ol>
   </section>
 
 </main>
-<script src="../javascripts/data.js"></script>
-<script src="../javascripts/core.js"></script>
+<script src="../javascripts/content.js"></script>
+<script src="../javascripts/site.js"></script>
 <script src="../javascripts/pages/references.js"></script>
 </body>
 </html>

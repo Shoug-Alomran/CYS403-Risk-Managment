@@ -1,121 +1,74 @@
-/* Policy & Standards Analysis */
+/* Security policies and guidelines vs. standards */
 (function () {
   "use strict";
-  const H = window.Hub, D = H.D, S = H.state, esc = H.esc;
+  const S = window.Site, P = S.P, esc = S.esc, t = S.t;
+  const PO = P.policy || {};
+  const A_KEYS = ["area", "guidance"];
 
-  const FOUND = [
-    { v: "", en: "-- found? --", ar: "-- موجود؟ --" },
-    { v: "yes", en: "Found, clear", ar: "موجود وواضح" },
-    { v: "partial", en: "Found, partial", ar: "موجود جزئيًا" },
-    { v: "no", en: "Not found", ar: "غير موجود" }
-  ];
-  const BADGE = { yes: "ok", partial: "warn", no: "bad" };
-  const get = (id) => {
-    const it = S.policy.items[id] || (S.policy.items[id] = {});
-    it.std = it.std || {};
-    return it;
-  };
-
-  function renderTag() {
-    const n = D.POLICY_ITEMS.filter((i) => (S.policy.items[i.id] || {}).found).length;
-    document.getElementById("pol-tag").textContent = `${n}/${D.POLICY_ITEMS.length} ${H.t("REVIEWED", "تمت مراجعتها")}`;
+  function stats() {
+    const docs = S.filled(PO.documents, ["title"]).length;
+    const rows = S.filled(PO.assessment, A_KEYS);
+    const n = (s) => rows.filter((r) => String(r.status).toLowerCase() === s).length;
+    const dash = '<span class="muted">—</span>';
+    const block = (k, kar, v) => `<div class="data-block" role="listitem"><span class="k" data-ar-text="${kar}">${k}</span><span class="v">${v}</span></div>`;
+    S.mount("#stats", [
+      block("Policies reviewed", "السياسات المُراجعة", docs || dash),
+      block("Areas assessed", "المجالات المُقيّمة", rows.length || dash),
+      block("Meets", "مستوفى", rows.length ? n("meets") : dash),
+      block("Partial", "جزئي", rows.length ? n("partial") : dash),
+      block("Gaps", "فجوات", rows.length ? n("gap") : dash)
+    ].join(""));
   }
 
-  function guidanceCard(it, i) {
-    const st = S.policy.items[it.id] || { std: {} };
-    const std = st.std || {};
-    const url = H.safeUrl(st.url);
-    return `<article class="card" data-item="${it.id}">
-      <div style="display:flex;justify-content:space-between;gap:.5rem">
-        <div><div class="item-header">ITEM_${String(i + 1).padStart(2, "0")} // GUIDANCE</div><h3 data-ar-text="${esc(it.ar)}">${esc(it.en)}</h3></div>
-        ${st.found ? `<span class="badge ${BADGE[st.found]}">${esc(H.t(FOUND.find((x) => x.v === st.found).en, FOUND.find((x) => x.v === st.found).ar))}</span>` : ""}
-      </div>
-      <p class="small"><span class="mono muted">LOOK_FOR:</span> ${esc(it.hint)}</p>
-      <div class="form-grid">
-        <label class="field"><span data-ar-text="موجود؟">Found?</span><select data-f="found">${H.selectOptions(FOUND, st.found || "")}</select></label>
-        <label class="field"><span data-ar-text="الرابط">Where (URL)</span><input type="text" data-f="url" value="${esc(st.url || "")}" placeholder="https://…"></label>
-        <label class="field span-all"><span data-ar-text="الفجوة مقابل المعايير">Gap vs. standards</span><textarea data-f="gap" rows="2">${esc(st.gap || "")}</textarea></label>
-        <div class="field span-all"><span data-ar-text="المعايير المرتبطة">Related standards</span>
-          <div class="btn-row" style="text-transform:none;letter-spacing:0">${D.STANDARDS.map((s) =>
-            `<label class="inline-check"><input type="checkbox" data-std="${s.id}" ${std[s.id] ? "checked" : ""}> ${esc(s.short)}</label>`).join("")}</div>
-        </div>
-      </div>
-      ${url ? `<div class="card-foot no-print"><a class="btn sm" href="${esc(url)}" target="_blank" rel="noopener noreferrer" data-ar-text="فتح ↗">Open ↗</a></div>` : ""}
-    </article>`;
+  function summary() {
+    S.mount("#policy-summary-text", S.prose(PO.summary, "Overall analysis: does the customer-facing guidance follow the standards, and where does it fall short?"));
+    S.section("policy-summary", S.has(PO.summary) || S.showPlaceholders);
   }
 
-  function renderGuidance() {
-    H.mount("#guidance-list", D.POLICY_ITEMS.map(guidanceCard).join(""));
-  }
-
-  function renderStandards() {
-    H.mount("#standards-list", D.STANDARDS.map((s, i) => {
-      const v = S.policy.verified[s.id] || {};
-      return `<article class="card" data-std-card="${s.id}">
-        <div class="item-header">STD_0${i + 1} // ${esc(s.short)}</div>
-        <h3>${esc(s.en)}</h3>
-        <dl class="kv-list" style="margin:.75rem 0">
-          <dt data-ar-text="الجهة">Issuer</dt><dd>${esc(s.body)}</dd>
-          <dt data-ar-text="النطاق">Scope</dt><dd>${esc(s.scope)}</dd>
-          <dt data-ar-text="الاستخدام">Use it for</dt><dd>${esc(s.use)}</dd>
-        </dl>
-        <div class="form-grid">
-          <label class="field"><span data-ar-text="الإصدار الذي تحققتم منه">Version you verified</span><input type="text" data-v="version" value="${esc(v.version || "")}" placeholder="e.g. edition / year"></label>
-          <label class="inline-check" style="align-self:end;padding-bottom:.5rem"><input type="checkbox" data-v="ok" ${v.ok ? "checked" : ""}> <span data-ar-text="تم التحقق من الموقع الرسمي">Verified on the official site</span></label>
-        </div>
-        <div class="card-foot"><a class="btn sm" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" data-ar-text="الموقع الرسمي ↗">Official site ↗</a>
-          ${v.ok ? `<span class="badge ok">VERIFIED${v.version ? " · " + esc(v.version) : ""}</span>` : `<span class="badge warn" data-ar-text="لم يتم التحقق">NOT VERIFIED</span>`}</div>
-      </article>`;
+  function documents() {
+    const list = S.visible(PO.documents, ["title", "url"]);
+    S.mount("#doc-cards", list.map((d) => {
+      const url = S.safeUrl(d.url);
+      return `<div class="card">
+        <div class="icon-tile">${S.SECTION_ICON.policy}</div>
+        <h3>${S.text(d.title, "Policy name, e.g. Privacy Policy, Security Tips, Terms of Use")}</h3>
+        <p>${S.text(d.notes, "What it covers for customers")}</p>
+        ${url ? `<a class="link-arrow" href="${esc(url)}" target="_blank" rel="noopener">${S.tx("Open the policy", "افتح السياسة")} <span aria-hidden="true">↗</span></a>` : S.ph("Link")}
+      </div>`;
     }).join(""));
+    S.section("documents", list.length > 0);
   }
 
-  function renderMatrix() {
-    const sym = { yes: "●", partial: "◐", no: "○" };
-    H.mount("#matrix-table", `<div class="table-wrap"><table class="data">
-      <caption class="sr-only">Customer guidance mapped to standards</caption>
-      <thead><tr><th data-ar-text="الإرشاد">Guidance</th><th data-ar-text="الحالة">Status</th>${D.STANDARDS.map((s) => `<th style="text-align:center">${esc(s.short)}</th>`).join("")}<th data-ar-text="الفجوة">Gap</th></tr></thead>
-      <tbody>${D.POLICY_ITEMS.map((it) => {
-        const st = S.policy.items[it.id] || {};
-        const std = st.std || {};
-        return `<tr><td class="main">${esc(it.en)}</td>
-          <td class="mono nowrap">${st.found ? sym[st.found] + " " + esc(FOUND.find((x) => x.v === st.found).en) : "—"}</td>
-          ${D.STANDARDS.map((s) => `<td style="text-align:center" class="mono">${std[s.id] ? "✓" : ""}</td>`).join("")}
-          <td class="small">${esc(st.gap || "")}</td></tr>`;
-      }).join("")}</tbody></table></div>`);
+  function standards() {
+    const ids = (PO.standards || []).map((x) => String(x).toLowerCase());
+    const list = S.STANDARDS.filter((s) => ids.includes(s.id));
+    let html = list.map((s) => `<div class="card">
+      <div class="item-header">${esc(s.short)}</div>
+      <h3>${esc(s.en)}</h3>
+      <p class="small">${esc(s.scope)}</p>
+      <div class="card-foot"><span class="small muted">${esc(s.body)}</span><a class="link-arrow small" href="${esc(s.url)}" target="_blank" rel="noopener" style="margin-inline-start:auto">↗</a></div>
+    </div>`).join("");
+    if (!list.length && S.showPlaceholders) html = `<div class="card" style="grid-column:1/-1">${S.ph('List the standards you used in content.js, e.g. standards: ["ecc", "pdpl"]. Options: ecc (NCA ECC), sama (SAMA CSF), pdpl (PDPL), iso (ISO/IEC 27001), nist (NIST CSF).', true)}</div>`;
+    S.mount("#standard-cards", html);
+    S.section("standards", Boolean(html));
   }
 
-  document.getElementById("guidance-list").addEventListener("change", (e) => {
-    const card = e.target.closest("[data-item]");
-    if (!card) return;
-    const st = get(card.dataset.item);
-    if (e.target.dataset.f) st[e.target.dataset.f] = e.target.value;
-    if (e.target.dataset.std) st.std[e.target.dataset.std] = e.target.checked;
-    H.save();
-    renderTag();
-    renderMatrix();
-    if (e.target.dataset.f === "found" || e.target.dataset.f === "url") {
-      const i = D.POLICY_ITEMS.findIndex((x) => x.id === card.dataset.item);
-      const tmp = document.createElement("div");
-      tmp.innerHTML = guidanceCard(D.POLICY_ITEMS[i], i);
-      const fresh = tmp.firstElementChild;
-      card.replaceWith(fresh);
-      H.applyLang(fresh);
-      const again = fresh.querySelector(`[data-f="${e.target.dataset.f}"]`);
-      if (again) again.focus();
-    }
-  });
+  function assessment() {
+    const list = S.visible(PO.assessment, A_KEYS);
+    S.mount("#assessment-body", list.map((r) => `<tr>
+      <td class="main">${S.text(r.area, "Area, e.g. Anti-phishing advice")}</td>
+      <td>${S.text(r.guidance, "What the entity tells its customers")}</td>
+      <td>${S.text(r.requirement, "What the standard expects (cite the control)")}</td>
+      <td>${S.badge(S.STATUS, r.status, "status")}${S.has(r.note) ? `<div class="small" style="margin-top:.4rem">${esc(S.T(r.note))}</div>` : ""}</td>
+    </tr>`).join(""));
+    S.section("assessment", list.length > 0);
+  }
 
-  document.getElementById("standards-list").addEventListener("change", (e) => {
-    const card = e.target.closest("[data-std-card]");
-    if (!card || !e.target.dataset.v) return;
-    const v = S.policy.verified[card.dataset.stdCard] || (S.policy.verified[card.dataset.stdCard] = {});
-    v[e.target.dataset.v] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
-    H.save();
-    if (e.target.type === "checkbox") renderStandards();
-  });
-
-  function render() { renderTag(); renderGuidance(); renderStandards(); renderMatrix(); }
+  function render() {
+    stats(); summary(); documents(); standards(); assessment();
+    const ids = (PO.standards || []).map((x) => String(x).toLowerCase());
+    S.mount("#hero-meta", S.STANDARDS.filter((s) => ids.includes(s.id)).map((s) => `<span class="status-tag">${esc(s.short)}</span>`).join(""));
+  }
   render();
-  document.addEventListener("hub:lang", render);
-  document.addEventListener("hub:external", render);
+  document.addEventListener("site:lang", render);
 })();

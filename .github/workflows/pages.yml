@@ -25,6 +25,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # The course brief and rubric PDFs in the repo root are for the team, not the public site.
+      # (A report PDF in files/ is still published.)
+      - name: Leave internal documents out of the site
+        run: rm -f ./*.pdf README.md
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
