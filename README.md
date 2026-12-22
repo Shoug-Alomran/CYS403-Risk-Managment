@@ -21,31 +21,31 @@ It is plain HTML, CSS and vanilla JavaScript. There is no framework, no build st
 
 Where each part of `content.js` appears:
 
-| Field | Page |
-| --- | --- |
-| `entity`, `summary.executive`, `summary.takeaways`, `summary.conclusion`, `links` | Overview (home) |
-| `summary.introduction`, `entity.description`, `context`, `findings` | Current Situation |
-| `risks`, `riskPlanNotes` | Risk Management Plan (and the home page heat map) |
-| `authentication` | Authentication & Confidentiality |
-| `policy` | Security Policies |
-| `approach` | Enhanced Approach |
-| `references` | References |
-| `team`, `course` | About, footer |
+| Field                                                                             | Page                                              |
+| --------------------------------------------------------------------------------- | ------------------------------------------------- |
+| `entity`, `summary.executive`, `summary.takeaways`, `summary.conclusion`, `links` | Overview (home)                                   |
+| `summary.introduction`, `entity.description`, `context`, `findings`               | Current Situation                                 |
+| `risks`, `riskPlanNotes`                                                          | Risk Management Plan (and the home page heat map) |
+| `authentication`                                                                  | Authentication & Confidentiality                  |
+| `policy`                                                                          | Security Policies                                 |
+| `approach`                                                                        | Enhanced Approach                                 |
+| `references`                                                                      | References                                        |
+| `team`, `course`                                                                  | About, footer                                     |
 
 Risk scores are `likelihood × impact` (each 1-5). Levels: Low 1-4, Medium 5-9, High 10-16, Critical 17-25. The heat map, statistics, component counts and risk reduction are all worked out from the scores you enter.
 
 ## Pages
 
-| Path | Page |
-| --- | --- |
-| `/` | Overview: heat map, headline numbers, executive summary, top issues and risks, conclusion |
-| `/findings/` | Current Situation: introduction, company profile, operating context, major security issues, strengths and weaknesses |
-| `/risk-plan/` | Risk Management Plan: scoring method, control strategies, heat map, risks by IS component, risk register |
-| `/authentication/` | Authentication & Confidentiality: login, transaction and data-protection techniques with ratings |
-| `/policy/` | Security Policies: policies reviewed, standards used, guidance vs. standards |
-| `/approach/` | Enhanced Approach: proposed measures, CIA triad, implementation and monitoring |
-| `/references/` | References in APA 7 |
-| `/about/` | About: the brief, the two-phase methodology, scope, team, report and slides |
+| Path               | Page                                                                                                                 |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| `/`                | Overview: heat map, headline numbers, executive summary, top issues and risks, conclusion                            |
+| `/findings/`       | Current Situation: introduction, company profile, operating context, major security issues, strengths and weaknesses |
+| `/risk-plan/`      | Risk Management Plan: scoring method, control strategies, heat map, risks by IS component, risk register             |
+| `/authentication/` | Authentication & Confidentiality: login, transaction and data-protection techniques with ratings                     |
+| `/policy/`         | Security Policies: policies reviewed, standards used, guidance vs. standards                                         |
+| `/approach/`       | Enhanced Approach: proposed measures, CIA triad, implementation and monitoring                                       |
+| `/references/`     | References in APA 7                                                                                                  |
+| `/about/`          | About: the brief, the two-phase methodology, scope, team, report and slides                                          |
 
 ## Run locally
 
@@ -58,13 +58,13 @@ On Windows, use `python -m http.server 8000`. Any static file server works.
 
 ## Deploy
 
-The workflow in `.github/workflows/pages.yml` deploys to GitHub Pages on every push to `main` (or by hand from the *Actions* tab). It leaves PDFs in the repository root (the course brief and rubric) and this README out of the published site; a report PDF in `files/` is published.
+The workflow in `.github/workflows/pages.yml` deploys to GitHub Pages on every push to `main` (or by hand from the _Actions_ tab). It leaves PDFs in the repository root (the course brief and rubric) and this README out of the published site; a report PDF in `files/` is published.
 
 First-time setup:
 
-1. *Settings › Pages › Build and deployment › Source*: choose **GitHub Actions**.
-2. On the same page, set *Custom domain* to `risk-managment.shoug-tech.com`. The `CNAME` file records the same domain.
-3. DNS: add **CNAME** `risk-managment` → `shoug-alomran.github.io`. On Cloudflare, keep it *DNS only* (grey cloud) until GitHub has issued the certificate.
+1. _Settings › Pages › Build and deployment › Source_: choose **GitHub Actions**.
+2. On the same page, set _Custom domain_ to `risk-managment.shoug-tech.com`. The `CNAME` file records the same domain.
+3. DNS: add **CNAME** `risk-managment` → `shoug-alomran.github.io`. On Cloudflare, keep it _DNS only_ (grey cloud) until GitHub has issued the certificate.
 4. Once the DNS check passes, tick **Enforce HTTPS**.
 
 ## Project structure

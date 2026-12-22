@@ -1,72 +1,192 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="dark">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Risk Management Plan | Security Risk Assessment</title>
-  <meta name="description" content="Risks identified, classified by the six information system components, scored on a 5x5 matrix, treated with controls and re-scored for residual risk.">
-  <meta property="og:title" content="Risk Management Plan | Security Risk Assessment">
-  <meta property="og:description" content="Risks identified, classified by the six information system components, scored on a 5x5 matrix, treated with controls and re-scored for residual risk.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://risk-managment.shoug-tech.com/risk-plan/">
-  <meta property="og:site_name" content="CYS403 Security Risk Assessment">
-  <meta property="og:image" content="https://risk-managment.shoug-tech.com/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="CYS403 Security Risk Assessment: a 5 by 5 risk heat map showing risks moving from critical to medium after controls.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Risk Management Plan | Security Risk Assessment">
-  <meta name="twitter:description" content="Risks identified, classified by the six information system components, scored on a 5x5 matrix, treated with controls and re-scored for residual risk.">
-  <meta name="twitter:image" content="https://risk-managment.shoug-tech.com/og-image.png">
-  <meta name="theme-color" content="#09090b">
-  <link rel="canonical" href="https://risk-managment.shoug-tech.com/risk-plan/">
-  <script>(function(){try{var d=document.documentElement,s=localStorage,t=s.getItem("shoug-theme")||"dark",l=s.getItem("shoug-lang")||"en";d.setAttribute("data-theme",t);d.style.backgroundColor=t==="light"?"#fafafa":"#09090b";d.lang=l;d.dir=l==="ar"?"rtl":"ltr";}catch(e){}})();</script>
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="../styles/main.css">
-</head>
-<body data-page="risk-plan" data-root="../">
-<main id="content" class="content" tabindex="-1">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Risk Management Plan | Security Risk Assessment</title>
+    <meta
+      name="description"
+      content="Risks identified, classified by the six information system components, scored on a 5x5 matrix, treated with controls and re-scored for residual risk."
+    />
+    <meta
+      property="og:title"
+      content="Risk Management Plan | Security Risk Assessment"
+    />
+    <meta
+      property="og:description"
+      content="Risks identified, classified by the six information system components, scored on a 5x5 matrix, treated with controls and re-scored for residual risk."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://risk-managment.shoug-tech.com/risk-plan/"
+    />
+    <meta property="og:site_name" content="CYS403 Security Risk Assessment" />
+    <meta
+      property="og:image"
+      content="https://risk-managment.shoug-tech.com/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="CYS403 Security Risk Assessment: a 5 by 5 risk heat map showing risks moving from critical to medium after controls."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Risk Management Plan | Security Risk Assessment"
+    />
+    <meta
+      name="twitter:description"
+      content="Risks identified, classified by the six information system components, scored on a 5x5 matrix, treated with controls and re-scored for residual risk."
+    />
+    <meta
+      name="twitter:image"
+      content="https://risk-managment.shoug-tech.com/og-image.png"
+    />
+    <meta name="theme-color" content="#09090b" />
+    <link
+      rel="canonical"
+      href="https://risk-managment.shoug-tech.com/risk-plan/"
+    />
+    <script>
+      (function () {
+        try {
+          var d = document.documentElement,
+            s = localStorage,
+            t = s.getItem("shoug-theme") || "dark",
+            l = s.getItem("shoug-lang") || "en";
+          d.setAttribute("data-theme", t);
+          d.style.backgroundColor = t === "light" ? "#fafafa" : "#09090b";
+          d.lang = l;
+          d.dir = l === "ar" ? "rtl" : "ltr";
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="../styles/main.css" />
+  </head>
+  <body data-page="risk-plan" data-root="../">
+    <main id="content" class="content" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">
+          <span class="dot"></span
+          ><span data-ar-text="التقييم · 02">Assessment · 02</span>
+        </p>
+        <h1 id="hero-title" data-ar-text="خطة إدارة المخاطر">
+          Risk Management Plan
+        </h1>
+        <p
+          class="lead"
+          data-ar-text="يُحدَّد كل خطر ويُصنَّف حسب مكون نظام المعلومات، ويُقيَّم على مصفوفة 5×5 للاحتمالية والأثر، ثم يُعالَج باستراتيجية تحكم ويُعاد تقييمه للخطر المتبقي."
+        >
+          Each risk is identified, classified by information system component,
+          scored on a 5×5 likelihood × impact matrix, treated with a control
+          strategy, and scored again for residual risk.
+        </p>
+        <div class="hero-meta" id="hero-meta"></div>
+      </section>
 
-  <section class="hero" aria-labelledby="hero-title">
-    <p class="eyebrow"><span class="dot"></span><span data-ar-text="التقييم · 02">Assessment · 02</span></p>
-    <h1 id="hero-title" data-ar-text="خطة إدارة المخاطر">Risk Management Plan</h1>
-    <p class="lead" data-ar-text="يُحدَّد كل خطر ويُصنَّف حسب مكون نظام المعلومات، ويُقيَّم على مصفوفة 5×5 للاحتمالية والأثر، ثم يُعالَج باستراتيجية تحكم ويُعاد تقييمه للخطر المتبقي.">Each risk is identified, classified by information system component, scored on a 5×5 likelihood × impact matrix, treated with a control strategy, and scored again for residual risk.</p>
-    <div class="hero-meta" id="hero-meta"></div>
-  </section>
+      <div
+        class="data-blocks"
+        id="stats"
+        role="list"
+        aria-label="Risk plan at a glance"
+      ></div>
 
-  <div class="data-blocks" id="stats" role="list" aria-label="Risk plan at a glance"></div>
+      <section class="section" id="method" aria-labelledby="h-method">
+        <div class="section-label" data-ar-text="المنهجية">Methodology</div>
+        <h2 id="h-method" data-ar-text="كيف قُيّمت المخاطر">
+          How Risks Were Scored
+        </h2>
+        <div class="grid c2">
+          <div class="card">
+            <div class="formula">
+              <span data-ar-text="الخطر">Risk</span> =
+              <span data-ar-text="الاحتمالية">Likelihood</span> ×
+              <span data-ar-text="الأثر">Impact</span>
+            </div>
+            <p
+              class="small"
+              data-ar-text="يُقيَّم كل من الاحتمالية والأثر من 1 إلى 5، فتكون الدرجة من 1 إلى 25، وتُقارن بمصفوفة المخاطر المعتمدة."
+            >
+              Likelihood and impact are each rated 1 to 5, giving a score from 1
+              to 25 that is compared with the approved risk matrix.
+            </p>
+            <div id="levels"></div>
+            <div id="method-notes"></div>
+          </div>
+          <div class="grid strat-grid" id="strategies"></div>
+        </div>
+      </section>
 
-  <section class="section" id="method" aria-labelledby="h-method">
-    <div class="section-label" data-ar-text="المنهجية">Methodology</div>
-    <h2 id="h-method" data-ar-text="كيف قُيّمت المخاطر">How Risks Were Scored</h2>
-    <div class="grid c2"><div class="card"><div class="formula"><span data-ar-text="الخطر">Risk</span> = <span data-ar-text="الاحتمالية">Likelihood</span> × <span data-ar-text="الأثر">Impact</span></div><p class="small" data-ar-text="يُقيَّم كل من الاحتمالية والأثر من 1 إلى 5، فتكون الدرجة من 1 إلى 25، وتُقارن بمصفوفة المخاطر المعتمدة.">Likelihood and impact are each rated 1 to 5, giving a score from 1 to 25 that is compared with the approved risk matrix.</p><div id="levels"></div><div id="method-notes"></div></div><div class="grid strat-grid" id="strategies"></div></div>
-  </section>
+      <section class="section" id="heatmap" aria-labelledby="h-heatmap">
+        <div class="section-label" data-ar-text="مصفوفة المخاطر">Heat map</div>
+        <h2 id="h-heatmap" data-ar-text="قبل المعالجة وبعدها">
+          Before and After Treatment
+        </h2>
+        <p
+          class="intro"
+          data-ar-text="العلامات الممتلئة تُظهر الخطر قبل الضوابط، والمفرغة تُظهره بعد الضوابط."
+        >
+          Filled markers show each risk before controls (inherent); hollow
+          markers show it after controls (residual).
+        </p>
+        <div class="heatmap-wrap">
+          <div class="card heatmap" id="heatmap-svg"></div>
+          <div class="card legend" id="heat-legend"></div>
+        </div>
+      </section>
 
-  <section class="section" id="heatmap" aria-labelledby="h-heatmap">
-    <div class="section-label" data-ar-text="مصفوفة المخاطر">Heat map</div>
-    <h2 id="h-heatmap" data-ar-text="قبل المعالجة وبعدها">Before and After Treatment</h2>
-    <p class="intro" data-ar-text="العلامات الممتلئة تُظهر الخطر قبل الضوابط، والمفرغة تُظهره بعد الضوابط.">Filled markers show each risk before controls (inherent); hollow markers show it after controls (residual).</p>
-    <div class="heatmap-wrap"><div class="card heatmap" id="heatmap-svg"></div><div class="card legend" id="heat-legend"></div></div>
-  </section>
+      <section class="section" id="components" aria-labelledby="h-components">
+        <div class="section-label" data-ar-text="مكونات نظم المعلومات الستة">
+          Six IS components
+        </div>
+        <h2 id="h-components" data-ar-text="المخاطر حسب مكونات نظام المعلومات">
+          Risks by Information System Component
+        </h2>
+        <div class="grid c3" id="component-cards"></div>
+      </section>
 
-  <section class="section" id="components" aria-labelledby="h-components">
-    <div class="section-label" data-ar-text="مكونات نظم المعلومات الستة">Six IS components</div>
-    <h2 id="h-components" data-ar-text="المخاطر حسب مكونات نظام المعلومات">Risks by Information System Component</h2>
-    <div class="grid c3" id="component-cards"></div>
-  </section>
-
-  <section class="section" id="register" aria-labelledby="h-register">
-    <div class="section-label" data-ar-text="سجل المخاطر">Risk register</div>
-    <h2 id="h-register" data-ar-text="سجل المخاطر">Risk Register</h2>
-    <div class="filter-bar" id="filters" role="group" aria-label="Filter by component"></div><div class="table-wrap"><table class="data register"><thead><tr><th>ID</th><th data-ar-text="الخطر">Risk</th><th data-ar-text="الأصلي">Inherent</th><th data-ar-text="الاستراتيجية والضوابط">Strategy &amp; controls</th><th data-ar-text="المتبقي">Residual</th><th data-ar-text="القرار">Decision</th></tr></thead><tbody id="register-body"></tbody></table></div>
-  </section>
-
-</main>
-<script src="../javascripts/content.js"></script>
-<script src="../javascripts/site.js"></script>
-<script src="../javascripts/pages/risk-plan.js"></script>
-</body>
+      <section class="section" id="register" aria-labelledby="h-register">
+        <div class="section-label" data-ar-text="سجل المخاطر">
+          Risk register
+        </div>
+        <h2 id="h-register" data-ar-text="سجل المخاطر">Risk Register</h2>
+        <div
+          class="filter-bar"
+          id="filters"
+          role="group"
+          aria-label="Filter by component"
+        ></div>
+        <div class="table-wrap">
+          <table class="data register">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th data-ar-text="الخطر">Risk</th>
+                <th data-ar-text="الأصلي">Inherent</th>
+                <th data-ar-text="الاستراتيجية والضوابط">
+                  Strategy &amp; controls
+                </th>
+                <th data-ar-text="المتبقي">Residual</th>
+                <th data-ar-text="القرار">Decision</th>
+              </tr>
+            </thead>
+            <tbody id="register-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="../javascripts/content.js"></script>
+    <script src="../javascripts/site.js"></script>
+    <script src="../javascripts/pages/risk-plan.js"></script>
+  </body>
 </html>

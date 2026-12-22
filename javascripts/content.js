@@ -13,36 +13,35 @@
      empty fields and empty sections are then hidden instead of shown.
    ========================================================================== */
 window.PROJECT = {
-
   settings: {
-    showPlaceholders: true
+    showPlaceholders: true,
   },
 
   /* ------------------------------------------------------------------------
      The project and the team
      ------------------------------------------------------------------------ */
   entity: {
-    name: "",            // the KSA entity you chose, e.g. "Absher"
-    sector: "",          // one of: "E-Commerce", "Online Banking", "Payment Gateway",
-                         // "E-Government", "University Portal", "E-Learning",
-                         // "Mobile Application", "Online Games", "Social Media"
-    website: "",         // https://... official site
-    tagline: "",         // one sentence: what the entity does and who uses it
-    description: ``,     // a short profile: services, users, scale, why it matters
-    services: []         // key digital services in scope, e.g. ["Web portal", "Mobile app"]
+    name: "", // the KSA entity you chose, e.g. "Absher"
+    sector: "", // one of: "E-Commerce", "Online Banking", "Payment Gateway",
+    // "E-Government", "University Portal", "E-Learning",
+    // "Mobile Application", "Online Games", "Social Media"
+    website: "", // https://... official site
+    tagline: "", // one sentence: what the entity does and who uses it
+    description: ``, // a short profile: services, users, scale, why it matters
+    services: [], // key digital services in scope, e.g. ["Web portal", "Mobile app"]
   },
 
   team: [
-    { name: "", role: "" },   // role = what this member led, e.g. "Risk management plan"
+    { name: "", role: "" }, // role = what this member led, e.g. "Risk management plan"
     { name: "", role: "" },
     { name: "", role: "" },
-    { name: "", role: "" }
+    { name: "", role: "" },
   ],
 
   course: {
-    institution: "",     // university name (optional)
-    semester: "",        // e.g. "Fall 2026"
-    instructor: ""       // optional
+    institution: "", // university name (optional)
+    semester: "", // e.g. "Fall 2026"
+    instructor: "", // optional
   },
 
   /* Downloads shown on the home page and in the header. Put the files in a
@@ -50,41 +49,64 @@ window.PROJECT = {
      full https:// link. */
   links: {
     report: "",
-    slides: ""
+    slides: "",
   },
 
   /* ------------------------------------------------------------------------
      Report text
      ------------------------------------------------------------------------ */
   summary: {
-    executive: ``,       // Executive summary (home page)
-    takeaways: ["", "", ""],  // 3 one-line key messages for the home page
-    introduction: ``,    // Introduction (Findings page)
-    conclusion: ``       // Conclusion (home page)
+    executive: ``, // Executive summary (home page)
+    takeaways: ["", "", ""], // 3 one-line key messages for the home page
+    introduction: ``, // Introduction (Findings page)
+    conclusion: ``, // Conclusion (home page)
   },
 
   /* ------------------------------------------------------------------------
      Current security situation (Findings page)
      ------------------------------------------------------------------------ */
-  context: {             // context of the operation
+  context: {
+    // context of the operation
     political: "",
     socioEconomic: "",
     security: "",
     environmental: "",
-    natural: ""
+    natural: "",
   },
 
   findings: {
-    overview: ``,        // the state of security at the entity today
-    issues: [            // the major security issues you found
+    overview: ``, // the state of security at the entity today
+    issues: [
+      // the major security issues you found
       // severity: "low" | "medium" | "high" | "critical"
       // component: "people" | "procedures" | "data" | "software" | "hardware" | "networks"
-      { title: "", severity: "", component: "", description: "", evidence: "", source: "" },
-      { title: "", severity: "", component: "", description: "", evidence: "", source: "" },
-      { title: "", severity: "", component: "", description: "", evidence: "", source: "" }
+      {
+        title: "",
+        severity: "",
+        component: "",
+        description: "",
+        evidence: "",
+        source: "",
+      },
+      {
+        title: "",
+        severity: "",
+        component: "",
+        description: "",
+        evidence: "",
+        source: "",
+      },
+      {
+        title: "",
+        severity: "",
+        component: "",
+        description: "",
+        evidence: "",
+        source: "",
+      },
     ],
     strengths: ["", ""],
-    weaknesses: ["", ""]
+    weaknesses: ["", ""],
   },
 
   /* ------------------------------------------------------------------------
@@ -94,20 +116,98 @@ window.PROJECT = {
      residualLikelihood / residualImpact: the scores after the controls.
      ------------------------------------------------------------------------ */
   risks: [
-    { id: "R-01", component: "people",     title: "", threat: "", vulnerability: "", consequence: "",
-      likelihood: 0, impact: 0, strategy: "", controls: [], residualLikelihood: 0, residualImpact: 0, decision: "" },
-    { id: "R-02", component: "procedures", title: "", threat: "", vulnerability: "", consequence: "",
-      likelihood: 0, impact: 0, strategy: "", controls: [], residualLikelihood: 0, residualImpact: 0, decision: "" },
-    { id: "R-03", component: "data",       title: "", threat: "", vulnerability: "", consequence: "",
-      likelihood: 0, impact: 0, strategy: "", controls: [], residualLikelihood: 0, residualImpact: 0, decision: "" },
-    { id: "R-04", component: "software",   title: "", threat: "", vulnerability: "", consequence: "",
-      likelihood: 0, impact: 0, strategy: "", controls: [], residualLikelihood: 0, residualImpact: 0, decision: "" },
-    { id: "R-05", component: "hardware",   title: "", threat: "", vulnerability: "", consequence: "",
-      likelihood: 0, impact: 0, strategy: "", controls: [], residualLikelihood: 0, residualImpact: 0, decision: "" },
-    { id: "R-06", component: "networks",   title: "", threat: "", vulnerability: "", consequence: "",
-      likelihood: 0, impact: 0, strategy: "", controls: [], residualLikelihood: 0, residualImpact: 0, decision: "" }
+    {
+      id: "R-01",
+      component: "people",
+      title: "",
+      threat: "",
+      vulnerability: "",
+      consequence: "",
+      likelihood: 0,
+      impact: 0,
+      strategy: "",
+      controls: [],
+      residualLikelihood: 0,
+      residualImpact: 0,
+      decision: "",
+    },
+    {
+      id: "R-02",
+      component: "procedures",
+      title: "",
+      threat: "",
+      vulnerability: "",
+      consequence: "",
+      likelihood: 0,
+      impact: 0,
+      strategy: "",
+      controls: [],
+      residualLikelihood: 0,
+      residualImpact: 0,
+      decision: "",
+    },
+    {
+      id: "R-03",
+      component: "data",
+      title: "",
+      threat: "",
+      vulnerability: "",
+      consequence: "",
+      likelihood: 0,
+      impact: 0,
+      strategy: "",
+      controls: [],
+      residualLikelihood: 0,
+      residualImpact: 0,
+      decision: "",
+    },
+    {
+      id: "R-04",
+      component: "software",
+      title: "",
+      threat: "",
+      vulnerability: "",
+      consequence: "",
+      likelihood: 0,
+      impact: 0,
+      strategy: "",
+      controls: [],
+      residualLikelihood: 0,
+      residualImpact: 0,
+      decision: "",
+    },
+    {
+      id: "R-05",
+      component: "hardware",
+      title: "",
+      threat: "",
+      vulnerability: "",
+      consequence: "",
+      likelihood: 0,
+      impact: 0,
+      strategy: "",
+      controls: [],
+      residualLikelihood: 0,
+      residualImpact: 0,
+      decision: "",
+    },
+    {
+      id: "R-06",
+      component: "networks",
+      title: "",
+      threat: "",
+      vulnerability: "",
+      consequence: "",
+      likelihood: 0,
+      impact: 0,
+      strategy: "",
+      controls: [],
+      residualLikelihood: 0,
+      residualImpact: 0,
+      decision: "",
+    },
   ],
-  riskPlanNotes: ``,     // optional: how you scored, what the matrix thresholds mean for the entity
+  riskPlanNotes: ``, // optional: how you scored, what the matrix thresholds mean for the entity
 
   /* ------------------------------------------------------------------------
      Authentication and data confidentiality (Authentication page)
@@ -117,16 +217,16 @@ window.PROJECT = {
     summary: ``,
     login: [
       { technique: "", finding: "", evidence: "", rating: "" },
-      { technique: "", finding: "", evidence: "", rating: "" }
+      { technique: "", finding: "", evidence: "", rating: "" },
     ],
     transactions: [
       { technique: "", finding: "", evidence: "", rating: "" },
-      { technique: "", finding: "", evidence: "", rating: "" }
+      { technique: "", finding: "", evidence: "", rating: "" },
     ],
     confidentiality: [
       { technique: "", finding: "", evidence: "", rating: "" },
-      { technique: "", finding: "", evidence: "", rating: "" }
-    ]
+      { technique: "", finding: "", evidence: "", rating: "" },
+    ],
   },
 
   /* ------------------------------------------------------------------------
@@ -136,16 +236,17 @@ window.PROJECT = {
      ------------------------------------------------------------------------ */
   policy: {
     summary: ``,
-    documents: [         // the customer-facing policies you reviewed
+    documents: [
+      // the customer-facing policies you reviewed
       { title: "", url: "", notes: "" },
-      { title: "", url: "", notes: "" }
+      { title: "", url: "", notes: "" },
     ],
     standards: [],
     assessment: [
       { area: "", guidance: "", requirement: "", status: "", note: "" },
       { area: "", guidance: "", requirement: "", status: "", note: "" },
-      { area: "", guidance: "", requirement: "", status: "", note: "" }
-    ]
+      { area: "", guidance: "", requirement: "", status: "", note: "" },
+    ],
   },
 
   /* ------------------------------------------------------------------------
@@ -158,21 +259,22 @@ window.PROJECT = {
     measures: [
       { title: "", description: "", addresses: "", cia: [], priority: "" },
       { title: "", description: "", addresses: "", cia: [], priority: "" },
-      { title: "", description: "", addresses: "", cia: [], priority: "" }
+      { title: "", description: "", addresses: "", cia: [], priority: "" },
     ],
     cia: {
       confidentiality: ``,
       integrity: ``,
-      availability: ``
+      availability: ``,
     },
-    implementation: {    // how the plan is put into practice
-      options: ``,       // mitigation options considered and the one selected
-      plan: ``,          // implementing the security plan
-      resources: ``,     // people, budget, tools
-      accountability: ``,// who owns which decision
+    implementation: {
+      // how the plan is put into practice
+      options: ``, // mitigation options considered and the one selected
+      plan: ``, // implementing the security plan
+      resources: ``, // people, budget, tools
+      accountability: ``, // who owns which decision
       communication: ``, // how the plan is communicated
-      monitoring: ``     // monitoring, review and correction
-    }
+      monitoring: ``, // monitoring, review and correction
+    },
   },
 
   /* ------------------------------------------------------------------------
@@ -182,6 +284,6 @@ window.PROJECT = {
   references: [
     { apa: "", url: "" },
     { apa: "", url: "" },
-    { apa: "", url: "" }
-  ]
+    { apa: "", url: "" },
+  ],
 };
