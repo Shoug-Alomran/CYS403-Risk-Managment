@@ -142,7 +142,7 @@
         const s = i * l, L = D.level(s);
         const n = list.filter((r) => (Number(r.likelihood) === l && Number(r.impact) === i) || (Number(r.rLikelihood) === l && Number(r.rImpact) === i)).length;
         const active = view.cell && view.cell[0] === l && view.cell[1] === i;
-        svg += `<rect class="cell${active ? " active" : ""}" x="${ML + (l - 1) * C}" y="${MT + (5 - i) * C}" width="${C}" height="${C}" style="fill:var(${LVL_VAR[L.id]});fill-opacity:.55"
+        svg += `<rect class="cell${active ? " active" : ""}" x="${ML + (l - 1) * C}" y="${MT + (5 - i) * C}" width="${C}" height="${C}" rx="8" style="fill:var(${LVL_VAR[L.id]});fill-opacity:.34"
           tabindex="0" role="button" data-l="${l}" data-i="${i}" aria-pressed="${!!active}"
           aria-label="Likelihood ${l}, impact ${i}, score ${s}, ${L.en}, ${n} risk markers"><title>L${l} × I${i} = ${s} (${L.en})</title></rect>
           <text x="${ML + (l - 1) * C + 5}" y="${MT + (5 - i) * C + 13}" style="font-size:9.5px;opacity:.75;pointer-events:none">${s}</text>`;

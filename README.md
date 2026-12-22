@@ -1,6 +1,6 @@
 # CYS403 Project Prep Hub
 
-A static study site for a four-person group preparing, writing and presenting the **CYS403 Security Risk Management, Governance and Control** semester project. It follows the SHOUG.TECH cybersecurity-track design: a dark terminal look, sharp corners, a file-tree sidebar and bilingual EN/AR text.
+A static study site for a four-person group preparing, writing and presenting the **CYS403 Security Risk Management, Governance and Control** semester project. It shares the visual language of the SHOUG.TECH CTF Lab (zinc surfaces, a red accent, Space Grotesk headings, rounded cards and full-width bands), restyled around risk management: the home page hero is a live 5×5 heat map of your top risks, and green-to-red risk-level colours run through the site. All text is bilingual EN/AR.
 
 It is plain HTML, CSS and vanilla JavaScript. There is no framework, no build step and no backend. All progress is stored in the browser's `localStorage`.
 
@@ -49,7 +49,7 @@ The site is plain files that use relative links, so it works at a domain root an
 
 Each browser keeps its own copy of the data, so the group shares a JSON file.
 
-1. **Export:** click **Export JSON** in the sidebar's `DATA_SYNC` panel or on the Overview page. This downloads `cys403-progress-YYYY-MM-DD.json`.
+1. **Export:** open the **Sync** menu in the header and choose **Export JSON**, or use the button on the Overview page. This downloads `cys403-progress-YYYY-MM-DD.json`.
 2. Send the file to the group chat.
 3. **Import:** click **Import JSON** and choose the file. You then pick one of two options:
    - **Merge** adds the file's risks, references, proposals and rehearsals to yours (items with the same ID are updated) and fills in the other answers. For any answer that exists in both copies, the file's value wins.
@@ -62,7 +62,7 @@ You can also export CSV files for Excel or Word:
 
 On the References page, *Copy formatted list* copies the references as rich text. When you paste them into Word, the italics and the Times New Roman 12 hanging indent are kept.
 
-**Reset all** in the sidebar erases this browser's data. Export a backup first.
+**Reset all** in the header's **Sync** menu erases this browser's data. Export a backup first.
 
 ## Printing
 
@@ -73,21 +73,21 @@ The checklists (Report Builder), risk register and heat map, rubric tables, poli
 These settings are stored separately from the project data:
 
 - `shoug-theme`: `dark` (default) or `light`
-- `shoug-palette`: `original` (default, cyber red), `ocean`, `forest`, `ember` or `solar`
 - `shoug-lang`: `en` or `ar`. Arabic switches the page to `dir="rtl"`.
 
 Translatable elements carry a `data-ar-text` attribute. Headings, navigation, buttons and labels are fully translated. The longer guidance text stays in English.
 
-The site respects `prefers-reduced-motion`: the terminal typing animation, the pulsing dots and the transitions are all disabled.
+The site respects `prefers-reduced-motion`: the pulsing dots, the hero glow and the transitions are all disabled.
 
 ## Project structure
 
 ```
 index.html              Overview
 <page>/index.html       One folder per page (clean URLs)
-styles/main.css         All styles, palettes, RTL and print rules
+styles/main.css         All styles, light/dark themes, RTL and print rules
 javascripts/data.js     Shared content: sections, rubrics, checklists, standards, timeline
-javascripts/core.js     Shell (header, sidebar, top bar, footer), theme, palette, AR/EN,
+javascripts/core.js     Shell (header nav with dropdowns, mobile menu, footer, Contents
+                        button, Sync menu, deadline pill), theme, AR/EN,
                         localStorage state, export/import, progress calculation
 javascripts/pages/*.js  Page-specific logic
 favicon.svg

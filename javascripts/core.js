@@ -1,6 +1,6 @@
 /* ==========================================================================
    CYS403 Project Prep Hub — core
-   Shell (header, sidebar, top bar, footer), theme/palette, AR/EN,
+   Shell (header nav, mobile menu, footer, contents), theme, AR/EN,
    localStorage state, export/import, helpers. No dependencies.
    ========================================================================== */
 (function () {
@@ -98,8 +98,14 @@
   Hub.applyLang = function (root) {
     const ar = Hub.lang() === "ar";
     (root || document).querySelectorAll("[data-ar-text]").forEach((el) => {
-      if (el.dataset.enText === undefined) el.dataset.enText = el.textContent;
-      el.textContent = ar ? el.dataset.arText : el.dataset.enText;
+      // Elements with child markup (e.g. a .js-company span) keep their English HTML.
+      if (el.dataset.enText === undefined) {
+        el.dataset.enText = el.textContent;
+        if (el.children.length) el.dataset.enHtml = el.innerHTML;
+      }
+      if (ar) el.textContent = el.dataset.arText;
+      else if (el.dataset.enHtml !== undefined) el.innerHTML = el.dataset.enHtml;
+      else el.textContent = el.dataset.enText;
     });
     (root || document).querySelectorAll("[data-ar-placeholder]").forEach((el) => {
       if (el.dataset.enPlaceholder === undefined) el.dataset.enPlaceholder = el.getAttribute("placeholder") || "";
@@ -314,166 +320,124 @@
   /* --------------------------------------------------------------- shell */
   const NAV = [
     { id: "home", path: "", idx: "00", file: "OVERVIEW", en: "Overview", ar: "نظرة عامة" },
-    { group: "plan", label: "PLAN/", ar: "التخطيط/", items: [
-      { id: "company", path: "company/", idx: "01", file: "CHOOSE_COMPANY", en: "Choose a Company", ar: "اختيار الشركة" },
-      { id: "rubric", path: "rubric/", idx: "02", file: "RUBRIC_TRACKER", en: "Rubric Tracker", ar: "متتبع معايير التقييم" },
-      { id: "team", path: "team/", idx: "03", file: "TEAM_TIMELINE", en: "Team & Timeline", ar: "الفريق والجدول الزمني" }
+    { group: "plan", label: "PLAN/", en: "Plan", ar: "التخطيط", items: [
+      { id: "company", path: "company/", idx: "01", file: "CHOOSE_COMPANY", en: "Choose a Company", ar: "اختيار الشركة", desc: "Pick and lock one KSA entity" },
+      { id: "rubric", path: "rubric/", idx: "02", file: "RUBRIC_TRACKER", en: "Rubric Tracker", ar: "متتبع معايير التقييم", desc: "Self-score /15 and /10" },
+      { id: "team", path: "team/", idx: "03", file: "TEAM_TIMELINE", en: "Team & Timeline", ar: "الفريق والجدول الزمني", desc: "Owners and the plan to Week 12" }
     ] },
-    { group: "build", label: "BUILD/", ar: "البناء/", items: [
-      { id: "report", path: "report/", idx: "04", file: "REPORT_BUILDER", en: "Report Builder", ar: "بناء التقرير" },
-      { id: "risk-plan", path: "risk-plan/", idx: "05", file: "RISK_PLAN", en: "Risk Plan Workbench", ar: "منصة خطة المخاطر" },
-      { id: "auth", path: "auth-evaluator/", idx: "06", file: "AUTH_EVALUATOR", en: "Auth & Confidentiality", ar: "المصادقة والسرية" },
-      { id: "policy", path: "policy/", idx: "07", file: "POLICY_STANDARDS", en: "Policy & Standards", ar: "السياسات والمعايير" },
-      { id: "enhanced", path: "enhanced/", idx: "08", file: "ENHANCED_CIA", en: "Enhanced Approach & CIA", ar: "النهج المحسّن و CIA" },
-      { id: "references", path: "references/", idx: "09", file: "REFERENCES", en: "References Manager", ar: "إدارة المراجع" }
+    { group: "build", label: "BUILD/", en: "Build", ar: "البناء", items: [
+      { id: "report", path: "report/", idx: "04", file: "REPORT_BUILDER", en: "Report Builder", ar: "بناء التقرير", desc: "Outline, page budget, formatting" },
+      { id: "risk-plan", path: "risk-plan/", idx: "05", file: "RISK_PLAN", en: "Risk Plan Workbench", ar: "منصة خطة المخاطر", desc: "Register, scoring and heat map" },
+      { id: "auth", path: "auth-evaluator/", idx: "06", file: "AUTH_EVALUATOR", en: "Auth & Confidentiality", ar: "المصادقة والسرية", desc: "Login, transaction, data protection" },
+      { id: "policy", path: "policy/", idx: "07", file: "POLICY_STANDARDS", en: "Policy & Standards", ar: "السياسات والمعايير", desc: "Customer guidance vs. standards" },
+      { id: "enhanced", path: "enhanced/", idx: "08", file: "ENHANCED_CIA", en: "Enhanced Approach & CIA", ar: "النهج المحسّن و CIA", desc: "Proposals mapped to C, I and A" },
+      { id: "references", path: "references/", idx: "09", file: "REFERENCES", en: "References Manager", ar: "إدارة المراجع", desc: "APA 7, 20-30 sources" }
     ] },
-    { group: "present", label: "PRESENT/", ar: "العرض/", items: [
-      { id: "presentation", path: "presentation/", idx: "10", file: "PRESENTATION", en: "Presentation Prep", ar: "التحضير للعرض" },
-      { id: "concepts", path: "concepts/", idx: "11", file: "CONCEPT_REVIEW", en: "Concept Review", ar: "مراجعة المفاهيم" }
+    { group: "present", label: "PRESENT/", en: "Present", ar: "العرض", items: [
+      { id: "presentation", path: "presentation/", idx: "10", file: "PRESENTATION", en: "Presentation Prep", ar: "التحضير للعرض", desc: "Slides, timer, Q&A deck" },
+      { id: "concepts", path: "concepts/", idx: "11", file: "CONCEPT_REVIEW", en: "Concept Review", ar: "مراجعة المفاهيم", desc: "Reference cards and quiz" }
     ] }
   ];
   Hub.NAV = NAV;
   Hub.href = (p) => ROOT + p;
+  const ALL_PAGES = NAV.flatMap((n) => n.items || [n]);
 
-  const PALETTES = [
-    { id: "original", en: "Cyber original", ar: "الأصلي", c: ["#ff2a4b", "#b829ea", "#c940f5"] },
-    { id: "ocean", en: "Ocean cyber", ar: "المحيط", c: ["#42e8d4", "#3698ff", "#63c9ff"] },
-    { id: "forest", en: "Forest cyber", ar: "الغابة", c: ["#c9f04b", "#38bf78", "#79ed9e"] },
-    { id: "ember", en: "Ember cyber", ar: "الجمر", c: ["#ff426e", "#ff7a32", "#ffad58"] },
-    { id: "solar", en: "Solar cyber", ar: "الشمس", c: ["#ff7b22", "#d9a900", "#ffdc55"] }
-  ];
+  const ICON = {
+    mark: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="2" width="4.5" height="4.5" rx="1" fill="#fff" opacity=".45"/><rect x="7.75" y="2" width="4.5" height="4.5" rx="1" fill="#fff" opacity=".7"/><rect x="13.5" y="2" width="4.5" height="4.5" rx="1" fill="#fff"/><rect x="2" y="7.75" width="4.5" height="4.5" rx="1" fill="#fff" opacity=".3"/><rect x="7.75" y="7.75" width="4.5" height="4.5" rx="1" fill="#fff" opacity=".45"/><rect x="13.5" y="7.75" width="4.5" height="4.5" rx="1" fill="#fff" opacity=".7"/><rect x="2" y="13.5" width="4.5" height="4.5" rx="1" fill="#fff" opacity=".2"/><rect x="7.75" y="13.5" width="4.5" height="4.5" rx="1" fill="#fff" opacity=".3"/><rect x="13.5" y="13.5" width="4.5" height="4.5" rx="1" fill="#fff" opacity=".45"/></svg>',
+    chev: '<svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+    menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+    list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>',
+    sync: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5"/></svg>'
+  };
+  Hub.ICON = ICON;
 
-  function treeHTML() {
-    const collapsed = JSON.parse(localStorage.getItem("cys403-tree") || "{}");
-    const link = (p) => `<li><a href="${Hub.href(p.path)}"${p.id === PAGE ? ' aria-current="page"' : ""}>` +
-      `<span class="idx">${p.idx}</span><span data-ar-text="${Hub.esc(p.ar)}">${p.file}</span></a></li>`;
-    let html = "";
-    NAV.forEach((n) => {
-      if (!n.group) { html += link(n); return; }
-      const isOpen = !collapsed[n.group] || n.items.some((i) => i.id === PAGE);
-      html += `<li class="${isOpen ? "" : "collapsed"}" data-group="${n.group}">` +
-        `<button type="button" class="tree-toggle" aria-expanded="${isOpen}">` +
-        `<span class="br">${isOpen ? "[-]" : "[+]"}</span> <span data-ar-text="${Hub.esc(n.ar)}">${n.label}</span></button>` +
-        `<ul>${n.items.map(link).join("")}</ul></li>`;
-    });
-    return `<ul class="tree" role="list">
-      <li data-group="root"><button type="button" class="tree-toggle" aria-expanded="true"><span class="br">[-]</span> CYS403_PROJECT/</button>
-      <ul>${html}</ul></li></ul>`;
+  function navHTML() {
+    const cur = (p) => (p.id === PAGE ? ' aria-current="page"' : "");
+    return NAV.map((n) => {
+      if (!n.group) {
+        return `<div class="nav-item"><a class="nav-link${n.id === PAGE ? " active" : ""}" href="${Hub.href(n.path)}"${cur(n)} data-ar-text="${n.ar}">${n.en}</a></div>`;
+      }
+      const active = n.items.some((i) => i.id === PAGE);
+      return `<div class="nav-item" data-dd>
+        <button type="button" class="nav-link${active ? " active" : ""}" aria-expanded="false" aria-haspopup="true"><span data-ar-text="${n.ar}">${n.en}</span>${ICON.chev}</button>
+        <div class="dropdown" role="menu">${n.items.map((i) => `<a role="menuitem" href="${Hub.href(i.path)}"${cur(i)}>
+          <span class="dd-title"><span class="dd-idx">${i.idx}</span><span data-ar-text="${Hub.esc(i.ar)}">${Hub.esc(i.en)}</span></span>
+          <span class="dd-desc">${Hub.esc(i.desc)}</span></a>`).join("")}</div></div>`;
+    }).join("");
   }
 
-  function crumbHTML() {
-    const parts = [
-      { en: "Academics", ar: "الأكاديميات", href: "https://shoug-tech.com/academics/" },
-      { en: "Cybersecurity", ar: "الأمن السيبراني", href: "https://shoug-tech.com/academics/cybersecurity/" },
-      { en: "CYS403", ar: "CYS403", href: "https://shoug-tech.com/academics/cybersecurity/cys403/" },
-      { en: "Project", ar: "المشروع", href: Hub.href("") }
-    ];
-    const cur = body.dataset.crumb;
-    let html = parts.map((p) => `<a href="${p.href}" data-ar-text="${p.ar}">${p.en}</a><span class="sep" aria-hidden="true">/</span>`).join("");
-    if (cur) html += `<span aria-current="page" data-ar-text="${Hub.esc(body.dataset.crumbAr || cur)}">${Hub.esc(cur)}</span>`;
-    else html = html.replace(/<span class="sep" aria-hidden="true">\/<\/span>$/, "");
-    return html;
+  function mobileHTML() {
+    return NAV.map((n) => {
+      if (!n.group) return `<a href="${Hub.href(n.path)}"${n.id === PAGE ? ' aria-current="page"' : ""} data-ar-text="${n.ar}">${n.en}</a>`;
+      return `<h4 data-ar-text="${n.ar}">${n.en}</h4>` + n.items.map((i) =>
+        `<a href="${Hub.href(i.path)}"${i.id === PAGE ? ' aria-current="page"' : ""} data-ar-text="${Hub.esc(i.ar)}">${Hub.esc(i.en)}</a>`).join("");
+    }).join("") + `<h4 data-ar-text="البيانات">Data</h4>
+      <div class="btn-row" style="margin-top:.5rem"><button type="button" class="btn sm" data-action="export" data-ar-text="تصدير JSON">Export JSON</button>
+      <button type="button" class="btn sm" data-action="import" data-ar-text="استيراد JSON">Import JSON</button></div>`;
   }
 
   function buildShell() {
     const content = document.getElementById("content");
-    const page = NAV.flatMap((n) => n.items || [n]).find((p) => p.id === PAGE);
+    const page = ALL_PAGES.find((p) => p.id === PAGE);
 
     const header = document.createElement("header");
     header.className = "site-header";
-    header.innerHTML = `
-      <button type="button" class="icon-btn menu-toggle" id="dir-toggle-m" aria-controls="sidebar" aria-expanded="false" data-ar-label="فتح الدليل" aria-label="Open directory">DIR</button>
-      <a class="logo" href="https://shoug-tech.com/" aria-label="SHOUG.TECH home">SHOUG<span>.</span>TECH</a>
-      <nav class="site-nav" aria-label="Primary">
-        <a href="${Hub.href("")}"${PAGE === "home" ? ' aria-current="page"' : ""} data-ar-text="نظرة عامة">Overview</a>
-        <a href="${Hub.href("risk-plan/")}"${PAGE === "risk-plan" ? ' aria-current="page"' : ""} data-ar-text="خطة المخاطر">Risk Plan</a>
-        <a href="${Hub.href("report/")}"${PAGE === "report" ? ' aria-current="page"' : ""} data-ar-text="التقرير">Report</a>
-        <a href="${Hub.href("presentation/")}"${PAGE === "presentation" ? ' aria-current="page"' : ""} data-ar-text="العرض">Presentation</a>
-        <a href="https://shoug-tech.com/academics/cybersecurity/cys403/" data-ar-text="صفحة المقرر ↗">Course ↗</a>
-      </nav>
-      <div class="header-tools">
-        <button type="button" class="tool-btn" id="dir-toggle" aria-controls="sidebar" aria-expanded="true" title="Toggle directory"><span aria-hidden="true">≡</span><span class="tool-label">Dir</span></button>
-        <button type="button" class="tool-btn" id="theme-toggle" aria-pressed="false"><span aria-hidden="true">◐</span><span class="tool-label" id="theme-label">Light</span></button>
-        <button type="button" class="tool-btn" id="palette-btn" aria-haspopup="true" aria-expanded="false" aria-controls="palette-menu"><span class="swatch" aria-hidden="true"><i style="background:var(--brand)"></i><i style="background:var(--accent)"></i></span><span class="tool-label" data-ar-text="السمة">Theme</span></button>
-        <div class="palette-menu" id="palette-menu" role="menu" aria-label="Colour palette">
-          <div class="menu-label" data-ar-text="لوحة الألوان">Palette</div>
-          ${PALETTES.map((p) => `<button type="button" role="menuitemradio" data-palette="${p.id}" aria-checked="false"><span class="swatch" aria-hidden="true">${p.c.map((c) => `<i style="background:${c}"></i>`).join("")}</span><span data-ar-text="${p.ar}">${p.en}</span></button>`).join("")}
+    header.innerHTML = `<div class="header-inner">
+      <a class="logo" href="${Hub.href("")}" aria-label="CYS403 Risk Lab home"><span class="logo-mark">${ICON.mark}</span><span class="logo-text">CYS403</span></a>
+      <nav class="main-nav" aria-label="Primary">${navHTML()}</nav>
+      <div class="header-actions">
+        <a class="deadline-pill" id="countdown-chip" href="${Hub.href("#deadlines")}" title="Submission deadline (Week 12)"><span class="dot"></span><span data-ar-text="التسليم">Submit</span> <b id="countdown">--</b></a>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false"></button>
+        <button type="button" class="icon-btn" id="lang-toggle" lang="ar">AR</button>
+        <div class="nav-item hide-md" data-dd>
+          <button type="button" class="icon-btn" aria-expanded="false" aria-haspopup="true" title="Share progress">${ICON.sync}<span data-ar-text="مزامنة">Sync</span></button>
+          <div class="dropdown" role="menu">
+            <button type="button" class="dd-btn" role="menuitem" data-action="export" data-ar-text="تصدير التقدم (JSON)">Export progress (JSON)</button>
+            <button type="button" class="dd-btn" role="menuitem" data-action="import" data-ar-text="استيراد التقدم (JSON)">Import progress (JSON)</button>
+            <div class="dd-sep"></div>
+            <button type="button" class="dd-btn danger" role="menuitem" data-action="reset" data-ar-text="مسح كل شيء">Reset all data</button>
+          </div>
         </div>
-        <button type="button" class="tool-btn" id="lang-toggle" lang="ar" aria-label="Switch language">AR</button>
-      </div>`;
+        <a class="btn primary sm hide-md" href="${Hub.href("risk-plan/")}" data-ar-text="منصة المخاطر">Risk Workbench</a>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-panel" aria-label="Menu">${ICON.menu}</button>
+      </div></div>`;
 
-    const sidebar = document.createElement("aside");
-    sidebar.className = "sidebar";
-    sidebar.id = "sidebar";
-    sidebar.setAttribute("aria-label", "Project directory");
-    sidebar.innerHTML = `
-      <div class="sidebar-title"><span>SYSTEM_DIRECTORY</span><button type="button" id="dir-close" aria-label="Collapse directory" title="Collapse">&lt;</button></div>
-      <nav aria-label="Project pages">${treeHTML()}</nav>
-      <div class="sidebar-section">
-        <span class="label" data-ar-text="الهدف">TARGET</span>
-        <div class="sidebar-company small"><span class="mono muted">ENTITY:</span> <b class="js-company"></b></div>
-      </div>
-      <div class="sidebar-section">
-        <span class="label" data-ar-text="مزامنة البيانات">DATA_SYNC</span>
-        <div class="btn-col">
-          <button type="button" class="btn sm" data-action="export" data-ar-text="تصدير JSON">Export JSON</button>
-          <button type="button" class="btn sm" data-action="import" data-ar-text="استيراد JSON">Import JSON</button>
-          <button type="button" class="btn sm ghost danger" data-action="reset" data-ar-text="مسح كل شيء">Reset all</button>
-        </div>
-      </div>`;
-
-    const backdrop = document.createElement("div");
-    backdrop.className = "sidebar-backdrop";
-
-    const main = document.createElement("div");
-    main.className = "main";
-    const topbar = document.createElement("div");
-    topbar.className = "topbar";
-    topbar.innerHTML = `
-      <nav class="breadcrumb" aria-label="Breadcrumb">${crumbHTML()}</nav>
-      <div class="topbar-chips">
-        <a class="chip" id="countdown-chip" href="${Hub.href("#deadlines")}" title="Submission deadline (Week 12)"><span data-ar-text="الموعد النهائي">DEADLINE</span> <b id="countdown">--</b></a>
-        <span class="chip" aria-live="off"><span class="pulse" aria-hidden="true"></span>SYS_TIME <b id="sys-time">[ -- -- -- ]</b></span>
-      </div>`;
+    const mobile = document.createElement("div");
+    mobile.className = "mobile-panel";
+    mobile.id = "mobile-panel";
+    mobile.innerHTML = mobileHTML();
 
     const footer = document.createElement("footer");
     footer.className = "site-footer";
-    footer.innerHTML = `
+    const col = (n) => `<div><h4 data-ar-text="${n.ar}">${n.en}</h4><ul>${n.items.map((i) =>
+      `<li><a href="${Hub.href(i.path)}" data-ar-text="${Hub.esc(i.ar)}">${Hub.esc(i.en)}</a></li>`).join("")}</ul></div>`;
+    footer.innerHTML = `<div class="wrap">
       <div class="footer-grid">
         <div>
-          <a class="logo" href="https://shoug-tech.com/">SHOUG<span>.</span>TECH</a>
-          <p class="small" style="margin-top:.75rem" data-ar-text="مركز التحضير لمشروع CYS403: أداة تخطيط ومتابعة لمجموعتنا. نص التقرير يجب أن يكون من عملنا الخاص.">CYS403 Project Prep Hub: a planning and tracking tool for our group. The report text itself must be our own work.</p>
+          <a class="logo" href="${Hub.href("")}"><span class="logo-mark">${ICON.mark}</span>CYS403</a>
+          <p class="footer-blurb" data-ar-text="مختبر مشروع إدارة المخاطر الأمنية لمقرر CYS403: خطّطوا، قيّموا المخاطر، اكتبوا التقرير وتدربوا على العرض. نص التقرير يجب أن يكون من عملكم.">The CYS403 Security Risk Management project lab: plan the work, assess and treat the risks, build the report and rehearse the presentation. The report text itself must be your own work.</p>
+          <p class="status-ok"><span class="pulse"></span><span data-ar-text="الحالة: يعمل · التخزين محلي">Status: operational · data stays in this browser</span></p>
         </div>
-        <div><h4 data-ar-text="تصفح">Navigate</h4><ul>
-          <li><a href="${Hub.href("")}" data-ar-text="نظرة عامة">Overview</a></li>
-          <li><a href="${Hub.href("risk-plan/")}" data-ar-text="خطة المخاطر">Risk Plan</a></li>
-          <li><a href="${Hub.href("report/")}" data-ar-text="بناء التقرير">Report Builder</a></li>
-          <li><a href="${Hub.href("presentation/")}" data-ar-text="العرض">Presentation</a></li>
-        </ul></div>
-        <div><h4 data-ar-text="تواصل">Connect</h4><ul>
-          <li><a href="https://shoug-tech.com/">SHOUG.TECH</a></li>
-          <li><a href="https://shoug-tech.com/academics/cybersecurity/cys403/" data-ar-text="صفحة المقرر CYS403">CYS403 course page</a></li>
+        ${NAV.filter((n) => n.group).map(col).join("")}
+        <div><h4 data-ar-text="المقرر">The Course</h4><ul>
+          <li><a href="https://shoug-tech.com/academics/cybersecurity/cys403/" data-ar-text="صفحة المقرر">CYS403 course page</a></li>
           <li><a href="${D.CHAPTERS.base}" data-ar-text="شرح الشرائح">Slide breakdowns</a></li>
-          <li><a href="https://github.com/Shoug-Alomran/shoug-tech">GitHub</a></li>
-        </ul></div>
-        <div><h4 data-ar-text="النظام">System</h4><ul>
-          <li><span class="status-ok"><span class="pulse" aria-hidden="true"></span><span data-ar-text="حالة النظام: يعمل">System Status: Operational</span></span></li>
-          <li class="small muted mono" data-ar-text="التخزين: المتصفح المحلي">Storage: localStorage</li>
-          <li class="small muted mono" data-ar-text="بدون خادم">Backend: none</li>
+          <li><a href="https://ctf-lab.shoug-tech.com/" data-ar-text="مختبر CTF (CYS401)">CTF Lab (CYS401)</a></li>
+          <li><a href="https://shoug-tech.com/">SHOUG.TECH</a></li>
         </ul></div>
       </div>
-      <div class="footer-bottom"><span>© ${new Date().getFullYear()} Shoug Alomran · CYS403 Project Prep Hub</span><span>ID: CYS403_PROJECT</span></div>`;
+      <div class="footer-bottom">
+        <label><span data-ar-text="اللغة">Language</span>
+          <select id="lang-select" aria-label="Language"><option value="en">English</option><option value="ar">العربية</option></select></label>
+        <span data-ar-text="© مجموعة مشروع CYS403. لأغراض الدراسة والتخطيط فقط.">© ${new Date().getFullYear()} CYS403 Semester Project Group. For study and planning purposes only.</span>
+        <span>Security Risk Management, Governance and Control</span>
+      </div></div>`;
 
-    const layout = document.createElement("div");
-    layout.className = "layout";
-    content.parentNode.insertBefore(layout, content);
-    main.appendChild(topbar);
-    main.appendChild(content);
-    main.appendChild(footer);
-    layout.appendChild(sidebar);
-    layout.appendChild(backdrop);
-    layout.appendChild(main);
-    body.insertBefore(header, layout);
+    content.parentNode.insertBefore(header, content);
+    content.parentNode.insertBefore(mobile, content);
+    content.after(footer);
 
     const skip = document.createElement("a");
     skip.className = "skip-link";
@@ -481,6 +445,16 @@
     skip.textContent = "Skip to content";
     skip.dataset.arText = "انتقل إلى المحتوى";
     body.insertBefore(skip, header);
+
+    const floating = document.createElement("div");
+    floating.className = "floating";
+    floating.innerHTML = `<button type="button" class="fab" id="toc-btn" aria-expanded="false" aria-controls="toc-panel">${ICON.list}<span class="fab-label" data-ar-text="المحتويات">Contents</span></button>`;
+    body.appendChild(floating);
+    const toc = document.createElement("nav");
+    toc.className = "toc-panel";
+    toc.id = "toc-panel";
+    toc.setAttribute("aria-label", "On this page");
+    body.appendChild(toc);
 
     const toast = document.createElement("div");
     toast.className = "toast";
@@ -514,127 +488,134 @@
       finishImport(mode);
     });
 
-    if (page) document.title = `${page.en} | CYS403 Project | SHOUG.TECH`;
+    if (page) document.title = PAGE === "home" ? "CYS403 Risk Lab | Security Risk Management Project" : `${page.en} | CYS403 Risk Lab`;
   }
+
+  /* "03_RISK_REGISTER" -> "03 · Risk register" style eyebrows */
+  Hub.prettyLabels = function (root) {
+    (root || document).querySelectorAll(".section-label").forEach((el) => {
+      if (el.dataset.pretty || el.dataset.arText) return;
+      const m = /^(\d+)_(.+)$/.exec(el.textContent.trim());
+      if (m) el.textContent = m[2].replace(/_/g, " ");
+      el.dataset.pretty = "1";
+    });
+  };
+
+  function buildTOC() {
+    const panel = document.getElementById("toc-panel");
+    const heads = Array.from(document.querySelectorAll("#content .section > h2, #content .section-head h2"));
+    if (!heads.length) { document.querySelector(".floating").classList.add("hidden"); return; }
+    panel.innerHTML = `<div class="toc-head" data-ar-text="في هذه الصفحة">On this page</div>` + heads.map((h, i) => {
+      const sec = h.closest(".section");
+      if (!sec.id) sec.id = "sec-" + (i + 1);
+      return `<a href="#${sec.id}"><span>${String(i + 1).padStart(2, "0")}</span>${Hub.esc(h.textContent)}</a>`;
+    }).join("");
+    Hub.applyLang(panel);
+  }
+  Hub.buildTOC = buildTOC;
 
   /* ------------------------------------------------------------ behaviour */
   function updateToolLabels() {
     const light = document.documentElement.dataset.theme === "light";
-    const tl = document.getElementById("theme-label");
-    if (tl) tl.textContent = light ? Hub.t("Dark", "داكن") : Hub.t("Light", "فاتح");
     const tt = document.getElementById("theme-toggle");
     if (tt) {
+      tt.innerHTML = light ? ICON.moon : ICON.sun;
       tt.setAttribute("aria-pressed", String(light));
-      tt.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+      tt.setAttribute("aria-label", light ? Hub.t("Switch to dark mode", "الوضع الداكن") : Hub.t("Switch to light mode", "الوضع الفاتح"));
+      tt.title = tt.getAttribute("aria-label");
     }
+    const ar = Hub.lang() === "ar";
     const lg = document.getElementById("lang-toggle");
     if (lg) {
-      const ar = Hub.lang() === "ar";
       lg.textContent = ar ? "EN" : "AR";
       lg.setAttribute("lang", ar ? "en" : "ar");
       lg.setAttribute("aria-label", ar ? "Switch to English" : "التبديل إلى العربية");
     }
-    const pal = localStorage.getItem("shoug-palette") || "original";
-    document.querySelectorAll("#palette-menu [data-palette]").forEach((b) =>
-      b.setAttribute("aria-checked", String(b.dataset.palette === pal)));
+    const ls = document.getElementById("lang-select");
+    if (ls) ls.value = ar ? "ar" : "en";
   }
 
   function wire() {
     const html = document.documentElement;
-    const isMobile = () => window.matchMedia("(max-width: 900px)").matches;
 
-    // sidebar
-    if (localStorage.getItem("cys403-sidebar") === "collapsed") body.classList.add("sidebar-collapsed");
-    const dirBtn = document.getElementById("dir-toggle");
-    const dirBtnM = document.getElementById("dir-toggle-m");
-    const syncDir = () => {
-      const open = isMobile() ? body.classList.contains("sidebar-open") : !body.classList.contains("sidebar-collapsed");
-      dirBtn.setAttribute("aria-expanded", String(open));
-      dirBtnM.setAttribute("aria-expanded", String(open));
-    };
-    const toggleDir = () => {
-      if (isMobile()) body.classList.toggle("sidebar-open");
-      else {
-        body.classList.toggle("sidebar-collapsed");
-        localStorage.setItem("cys403-sidebar", body.classList.contains("sidebar-collapsed") ? "collapsed" : "open");
-      }
-      syncDir();
-    };
-    dirBtn.addEventListener("click", toggleDir);
-    dirBtnM.addEventListener("click", toggleDir);
-    document.getElementById("dir-close").addEventListener("click", toggleDir);
-    document.querySelector(".sidebar-backdrop").addEventListener("click", () => { body.classList.remove("sidebar-open"); syncDir(); });
-    syncDir();
+    // dropdowns (header nav + sync menu)
+    const items = Array.from(document.querySelectorAll("[data-dd]"));
+    const closeAll = (except) => items.forEach((it) => {
+      if (it === except) return;
+      it.classList.remove("open");
+      it.querySelector("[aria-expanded]").setAttribute("aria-expanded", "false");
+    });
+    items.forEach((it) => {
+      const btn = it.querySelector("[aria-expanded]");
+      const links = () => Array.from(it.querySelectorAll(".dropdown a, .dropdown button"));
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = !it.classList.contains("open");
+        closeAll(it);
+        it.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", String(open));
+      });
+      btn.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown") { e.preventDefault(); closeAll(it); it.classList.add("open"); btn.setAttribute("aria-expanded", "true"); links()[0].focus(); }
+      });
+      it.querySelector(".dropdown").addEventListener("keydown", (e) => {
+        const l = links(), i = l.indexOf(document.activeElement);
+        if (e.key === "ArrowDown") { e.preventDefault(); l[(i + 1) % l.length].focus(); }
+        if (e.key === "ArrowUp") { e.preventDefault(); l[(i - 1 + l.length) % l.length].focus(); }
+        if (e.key === "Escape") { closeAll(); btn.focus(); }
+      });
+      it.addEventListener("focusout", (e) => { if (!it.contains(e.relatedTarget)) { it.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); } });
+    });
+    document.addEventListener("click", (e) => { if (!e.target.closest("[data-dd]")) closeAll(); });
 
-    document.querySelector(".tree").addEventListener("click", (e) => {
-      const btn = e.target.closest(".tree-toggle");
-      if (!btn) return;
-      const li = btn.parentElement;
-      li.classList.toggle("collapsed");
-      const open = !li.classList.contains("collapsed");
-      btn.setAttribute("aria-expanded", String(open));
-      btn.querySelector(".br").textContent = open ? "[-]" : "[+]";
-      const st = JSON.parse(localStorage.getItem("cys403-tree") || "{}");
-      st[li.dataset.group] = !open;
-      localStorage.setItem("cys403-tree", JSON.stringify(st));
+    // mobile menu
+    const mt = document.getElementById("menu-toggle");
+    const mp = document.getElementById("mobile-panel");
+    mt.addEventListener("click", () => {
+      const open = !mp.classList.contains("open");
+      mp.classList.toggle("open", open);
+      mt.setAttribute("aria-expanded", String(open));
+      document.body.style.overflow = open ? "hidden" : "";
+    });
+
+    // contents panel
+    const tb = document.getElementById("toc-btn"), tp = document.getElementById("toc-panel");
+    tb.addEventListener("click", () => {
+      const open = !tp.classList.contains("open");
+      tp.classList.toggle("open", open);
+      tb.setAttribute("aria-expanded", String(open));
+      if (open) { const a = tp.querySelector("a"); if (a) a.focus(); }
+    });
+    tp.addEventListener("click", (e) => { if (e.target.closest("a")) { tp.classList.remove("open"); tb.setAttribute("aria-expanded", "false"); } });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      if (tp.classList.contains("open")) { tp.classList.remove("open"); tb.setAttribute("aria-expanded", "false"); tb.focus(); }
+      if (mp.classList.contains("open")) { mt.click(); mt.focus(); }
+    });
+    document.addEventListener("click", (e) => {
+      if (tp.classList.contains("open") && !e.target.closest("#toc-panel, #toc-btn")) { tp.classList.remove("open"); tb.setAttribute("aria-expanded", "false"); }
     });
 
     // theme
     document.getElementById("theme-toggle").addEventListener("click", () => {
       const next = html.dataset.theme === "light" ? "dark" : "light";
       html.dataset.theme = next;
-      html.style.backgroundColor = next === "light" ? "#f6f4fb" : "#05020a";
+      html.style.backgroundColor = next === "light" ? "#fafafa" : "#09090b";
       localStorage.setItem("shoug-theme", next);
       updateToolLabels();
       document.dispatchEvent(new CustomEvent("hub:theme"));
     });
 
-    // palette menu
-    const palBtn = document.getElementById("palette-btn");
-    const palMenu = document.getElementById("palette-menu");
-    const closePal = (focus) => {
-      palMenu.classList.remove("open");
-      palBtn.setAttribute("aria-expanded", "false");
-      if (focus) palBtn.focus();
-    };
-    palBtn.addEventListener("click", () => {
-      const open = !palMenu.classList.contains("open");
-      palMenu.classList.toggle("open", open);
-      palBtn.setAttribute("aria-expanded", String(open));
-      if (open) (palMenu.querySelector('[aria-checked="true"]') || palMenu.querySelector("button")).focus();
-    });
-    palMenu.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-palette]");
-      if (!b) return;
-      const id = b.dataset.palette;
-      if (id === "original") html.removeAttribute("data-palette"); else html.dataset.palette = id;
-      localStorage.setItem("shoug-palette", id);
-      updateToolLabels();
-      closePal(true);
-      document.dispatchEvent(new CustomEvent("hub:theme"));
-    });
-    palMenu.addEventListener("keydown", (e) => {
-      const items = Array.from(palMenu.querySelectorAll("button"));
-      const i = items.indexOf(document.activeElement);
-      if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
-      if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
-      if (e.key === "Escape") closePal(true);
-    });
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest(".header-tools")) closePal(false);
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && body.classList.contains("sidebar-open")) { body.classList.remove("sidebar-open"); syncDir(); }
-    });
-
     // language
     document.getElementById("lang-toggle").addEventListener("click", () => setLang(Hub.lang() === "ar" ? "en" : "ar"));
+    document.getElementById("lang-select").addEventListener("change", (e) => setLang(e.target.value));
 
-    // data actions (sidebar + any page button with data-action)
+    // data actions (header, mobile panel, any page button with data-action)
     document.addEventListener("click", (e) => {
       const b = e.target.closest("[data-action]");
       if (!b) return;
       const a = b.dataset.action;
+      closeAll();
       if (a === "export") Hub.exportJSON();
       if (a === "import") Hub.importJSON();
       if (a === "reset") Hub.resetAll();
@@ -671,17 +652,14 @@
   };
 
   function tick() {
-    const now = new Date();
-    const st = document.getElementById("sys-time");
-    if (st) st.textContent = `[ ${pad(now.getHours())} ${pad(now.getMinutes())} ${pad(now.getSeconds())} ]`;
     const cd = document.getElementById("countdown");
     const chip = document.getElementById("countdown-chip");
     if (cd) {
       const p = Hub.countdownParts(Hub.state.meta.deadline);
-      if (!p) { cd.textContent = Hub.t("SET DATE", "حدد التاريخ"); chip.classList.remove("alert"); }
-      else if (p.past) { cd.textContent = Hub.t("PASSED", "انتهى"); chip.classList.add("alert"); }
+      if (!p) { cd.textContent = Hub.t("set date", "حدد التاريخ"); chip.classList.remove("alert"); }
+      else if (p.past) { cd.textContent = Hub.t("passed", "انتهى"); chip.classList.add("alert"); }
       else {
-        cd.textContent = `T-${p.d}D ${pad(p.h)}H ${pad(p.m)}M`;
+        cd.textContent = `T-${p.d}d ${pad(p.h)}h`;
         chip.classList.toggle("alert", p.d < 7);
       }
     }
@@ -692,14 +670,21 @@
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("reduce-motion");
   Hub.reducedMotion = () => document.documentElement.classList.contains("reduce-motion");
 
+  const _mount = Hub.mount;
+  Hub.mount = function (el, html) { const r = _mount(el, html); if (r) Hub.prettyLabels(r); return r; };
+
   buildShell();
   wire();
   updateToolLabels();
+  Hub.prettyLabels(document);
   Hub.applyLang(document);
   Hub.fillCompany(document);
   tick();
   setInterval(tick, 1000);
   document.addEventListener("hub:change", () => Hub.fillCompany(document));
+  // page scripts render after this file; build the contents list once they are done
+  window.addEventListener("load", buildTOC);
+  document.addEventListener("hub:lang", () => setTimeout(buildTOC, 0));
 
   window.Hub = Hub;
 })();

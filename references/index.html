@@ -3,30 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>References Manager | CYS403 Project | SHOUG.TECH</title>
+  <title>References Manager | CYS403 Risk Lab</title>
   <meta name="description" content="Collect 20-30 references, auto-format them in APA 7, track in-text citations and copy the formatted list.">
-  <script>(function(){try{var d=document.documentElement,s=localStorage,t=s.getItem("shoug-theme")||"dark",l=s.getItem("shoug-lang")||"en",p=s.getItem("shoug-palette");d.setAttribute("data-theme",t);d.style.backgroundColor=t==="light"?"#f6f4fb":"#05020a";d.lang=l;d.dir=l==="ar"?"rtl":"ltr";if(p&&p!=="original")d.setAttribute("data-palette",p);}catch(e){}})();</script>
+  <script>(function(){try{var d=document.documentElement,s=localStorage,t=s.getItem("shoug-theme")||"dark",l=s.getItem("shoug-lang")||"en",p=s.getItem("shoug-palette");d.setAttribute("data-theme",t);d.style.backgroundColor=t==="light"?"#fafafa":"#09090b";d.lang=l;d.dir=l==="ar"?"rtl":"ltr";if(p&&p!=="original")d.setAttribute("data-palette",p);}catch(e){}})();</script>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&family=Rajdhani:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="../styles/main.css">
 </head>
 <body data-page="references" data-root="../" data-crumb="References" data-crumb-ar="المراجع">
 <main id="content" class="content" tabindex="-1">
 
   <section class="hero">
-    <div class="hero-top">
-      <p class="course-code">CYS<span>403</span></p>
-      <span class="status-tag" id="ref-tag">0 / 20-30</span>
-    </div>
+    <p class="eyebrow"><span class="dot"></span><span data-ar-text="البناء · الوحدة 09">BUILD · MODULE 09</span></p>
     <h1 data-ar-text="إدارة المراجع">References Manager</h1>
     <p class="lead" data-ar-text="المطلوب من 20 إلى 30 مرجعًا، وكل مرجع يجب الاستشهاد به داخل النص. التنسيق التلقائي بنمط APA 7.">The report needs 20 to 30 references, and every one must be cited in the text. Entries are auto-formatted in APA 7 and sorted alphabetically.</p>
     <div class="bracket-row">
-      <a class="btn bracket" href="#add" data-ar-text="إضافة">ADD</a>
-      <a class="btn bracket" href="#list" data-ar-text="القائمة">LIST</a>
-      <button type="button" class="btn bracket" id="copy-all-top" data-ar-text="نسخ الكل">COPY ALL</button>
+      <a class="btn" href="#add" data-ar-text="إضافة">Add</a>
+      <a class="btn" href="#list" data-ar-text="القائمة">List</a>
+      <button type="button" class="btn" id="copy-all-top" data-ar-text="نسخ الكل">Copy All</button>
     </div>
+    <div class="hero-meta"><span class="status-tag" id="ref-tag">0 / 20-30</span></div>
   </section>
 
   <div class="data-blocks" id="ref-stats"></div>

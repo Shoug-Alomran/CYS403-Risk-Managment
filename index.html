@@ -3,109 +3,150 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Overview | CYS403 Project | SHOUG.TECH</title>
-  <meta name="description" content="CYS403 Security Risk Management semester project prep hub: rubric, risk plan workbench, report builder and presentation prep.">
-  <script>(function(){try{var d=document.documentElement,s=localStorage,t=s.getItem("shoug-theme")||"dark",l=s.getItem("shoug-lang")||"en",p=s.getItem("shoug-palette");d.setAttribute("data-theme",t);d.style.backgroundColor=t==="light"?"#f6f4fb":"#05020a";d.lang=l;d.dir=l==="ar"?"rtl":"ltr";if(p&&p!=="original")d.setAttribute("data-palette",p);}catch(e){}})();</script>
+  <title>CYS403 Risk Lab | Security Risk Management Project</title>
+  <meta name="description" content="CYS403 Security Risk Management semester project lab: choose a KSA entity, build the risk register and heat map, write the report and rehearse the presentation.">
+  <script>(function(){try{var d=document.documentElement,s=localStorage,t=s.getItem("shoug-theme")||"dark",l=s.getItem("shoug-lang")||"en";d.setAttribute("data-theme",t);d.style.backgroundColor=t==="light"?"#fafafa":"#09090b";d.lang=l;d.dir=l==="ar"?"rtl":"ltr";}catch(e){}})();</script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&family=Rajdhani:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="styles/main.css">
 </head>
-<body data-page="home" data-root="" data-crumb="Overview" data-crumb-ar="نظرة عامة">
+<body data-page="home" data-root="">
 <main id="content" class="content" tabindex="-1">
 
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-top">
-      <p class="course-code">CYS<span>403</span></p>
-      <span class="status-tag"><span class="pulse" aria-hidden="true"></span><span data-ar-text="قيد التنفيذ">IN PROGRESS</span></span>
-    </div>
-    <h1 id="hero-title" data-ar-text="مركز التحضير لمشروع الفصل الدراسي">Semester Project Prep Hub</h1>
-    <p class="lead" data-ar-text="تخطيط وكتابة وعرض مشروع إدارة المخاطر الأمنية لشركة سعودية واحدة: تقييم التهديدات والمخاطر، خطة إدارة المخاطر، المعالجة، وتحسين ثلاثية CIA.">Plan, write and present our Security Risk Management, Governance and Control project on one KSA entity: threat and risk assessment, a risk management plan, mitigation, and how our approach improves the CIA triad.</p>
-    <p class="mono small secondary">TARGET_ENTITY: <b class="js-company"></b></p>
-    <div class="bracket-row">
-      <a class="btn bracket" href="./" aria-current="page" data-ar-text="نظرة عامة">OVERVIEW</a>
-      <a class="btn bracket" href="risk-plan/" data-ar-text="خطة المخاطر">RISK PLAN</a>
-      <a class="btn bracket" href="report/" data-ar-text="التقرير">REPORT</a>
-      <a class="btn bracket" href="presentation/" data-ar-text="العرض">PRESENTATION</a>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow pill"><span class="dot"></span><span data-ar-text="مشروع CYS403 · إدارة المخاطر الأمنية">CYS403 Semester Project · Security Risk Management</span></p>
+        <h1 id="hero-title"><span data-ar-text="قيّم الخطر.">Assess the Risk.</span><br><span class="fade" data-ar-text="تحكّم في الأثر.">Control the Impact.</span></h1>
+        <p class="lead" data-ar-text="مختبر مخاطر CYS403: مكان واحد لمجموعتنا لاختيار جهة سعودية، وبناء سجل المخاطر ومصفوفة الحرارة، وكتابة تقرير من 15 إلى 20 صفحة، والتدرب على عرض من 10 إلى 15 دقيقة.">The CYS403 Risk Lab: one place for our group of four to choose a KSA entity, build its risk register and heat map, write the 15-20 page report and rehearse the 10-15 minute presentation.</p>
+        <div class="hero-actions">
+          <a class="btn primary lg" href="risk-plan/"><span data-ar-text="افتح منصة المخاطر">Open the Workbench</span> <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn lg" href="#how" data-ar-text="كيف يعمل">How It Works</a>
+        </div>
+        <p class="target-line">TARGET_ENTITY: <b class="js-company"></b></p>
+      </div>
+      <div class="hero-visual" id="hero-visual" role="img" aria-label="Risk heat map preview"></div>
     </div>
   </section>
 
   <div class="data-blocks" role="list" aria-label="Project facts">
     <div class="data-block" role="listitem"><span class="k" data-ar-text="الوزن">Weight</span><span class="v">15<small>%</small></span></div>
-    <div class="data-block" role="listitem"><span class="k" data-ar-text="المجموعة">Group</span><span class="v">4 <small data-ar-text="أعضاء">students</small></span></div>
-    <div class="data-block" role="listitem"><span class="k" data-ar-text="الصفحات">Pages</span><span class="v">15-20</span></div>
-    <div class="data-block" role="listitem"><span class="k" data-ar-text="المراجع">Refs</span><span class="v">20-30</span></div>
+    <div class="data-block" role="listitem"><span class="k" data-ar-text="المجموعة">Group</span><span class="v">4 <small data-ar-text="أعضاء">members</small></span></div>
+    <div class="data-block" role="listitem"><span class="k" data-ar-text="التقرير">Report</span><span class="v">15-20 <small data-ar-text="صفحة">pages</small></span></div>
+    <div class="data-block" role="listitem"><span class="k" data-ar-text="المراجع">References</span><span class="v">20-30</span></div>
     <div class="data-block" role="listitem"><span class="k" data-ar-text="العرض">Talk</span><span class="v">10-15 <small>min</small></span></div>
-    <div class="data-block" role="listitem"><span class="k" data-ar-text="التسليم">Submit</span><span class="v">W12</span></div>
+    <div class="data-block" role="listitem"><span class="k" data-ar-text="حالة المشروع">Project status</span><span class="v" style="display:flex;align-items:center;gap:.6rem"><span class="pulse"></span><span id="status-pct">0%</span></span></div>
   </div>
 
-  <div class="alert-banner" role="alert">
-    <span class="tag">ALERT_01</span>
-    <p data-ar-text="نسبة الانتحال التي تتجاوز 5% = الدرجة صفر للمشروع.">Plagiarism above 5% = grade 0 for the project.</p>
-  </div>
-  <div class="alert-banner" role="alert">
-    <span class="tag">ALERT_02</span>
-    <p data-ar-text="التسليم المتأخر يخسر نصف الدرجة الكلية. سلّموا النسخة الإلكترونية والمطبوعة في الأسبوع 12.">Late submission loses half of the total marks. Submit both the softcopy and the printed copy in Week 12.</p>
-  </div>
-
-  <section class="section" aria-labelledby="s-status" style="margin-top:2.5rem">
-    <div class="section-label" id="s-status">01_SYSTEM_STATUS</div>
-    <h2 data-ar-text="التقدم العام">Overall progress</h2>
-    <div class="grid c2">
-      <div class="card">
-        <div class="item-header">ITEM_01 // PROGRESS</div>
-        <div style="display:flex;align-items:baseline;gap:1rem;margin:.5rem 0 1rem">
-          <span class="total-big" id="overall-pct">0<small>%</small></span>
-          <span class="small muted" data-ar-text="متوسط كل قوائم المهام والأدوات">average of every checklist and workbench</span>
+  <section class="section" id="rules" aria-labelledby="h-rules">
+    <div class="section-label" data-ar-text="قواعد لا تقبل التفاوض">Non-negotiables</div>
+    <h2 id="h-rules" data-ar-text="قاعدتان يمكن أن تُسقطا المشروع">Two Rules That Can Sink the Project</h2>
+    <div class="grid c2" style="margin-top:1.5rem">
+      <div class="alert-banner" role="note" style="margin:0;padding:1.4rem">
+        <div>
+          <div class="total-big" style="color:var(--red-text)">&gt;5%</div>
+          <p style="margin:.6rem 0 0"><strong data-ar-text="الانتحال = صفر">Plagiarism = grade 0</strong><br><span class="secondary" data-ar-text="أي نسبة تشابه فوق 5% تعني صفرًا للمشروع كله. اكتبوا بكلماتكم واستشهدوا بكل مصدر.">Similarity above 5% scores zero for the whole project. Write in your own words and cite every source.</span></p>
         </div>
-        <div class="meter big" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-meter" aria-label="Overall progress"><span style="width:0"></span></div>
-        <div id="area-meters" style="margin-top:1rem"></div>
       </div>
-      <div class="terminal" aria-label="Project log">
-        <div class="terminal-bar"><i></i><i></i><i></i><span class="tid">ID: CYS403_PROJECT_LOG</span></div>
-        <div class="terminal-body" id="term" aria-live="off"></div>
+      <div class="alert-banner" role="note" style="margin:0;padding:1.4rem">
+        <div>
+          <div class="total-big" style="color:var(--red-text)">−50%</div>
+          <p style="margin:.6rem 0 0"><strong data-ar-text="التأخير = نصف الدرجة">Late = half the marks</strong><br><span class="secondary" data-ar-text="سلّموا النسخة الإلكترونية والمطبوعة في الأسبوع 12.">Submit both the softcopy and the printed copy in Week 12.</span></p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="deadlines" aria-labelledby="s-dead">
-    <div class="section-label" id="s-dead">02_DEADLINES</div>
-    <h2 data-ar-text="المواعيد النهائية">Deadlines</h2>
-    <p class="intro" data-ar-text="أدخلوا التواريخ الحقيقية من المدرس. التسليم في الأسبوع 12 والعروض في الأسبوعين 13 و 14.">Enter the real dates from the instructor. Submission is in Week 12; presentations are in Weeks 13 and 14. The countdown in the top bar uses the submission date.</p>
-    <div class="grid c2">
+  <section class="section center" id="how" aria-labelledby="h-how">
+    <h2 id="h-how" data-ar-text="كيف يعمل المشروع">How the Project Works</h2>
+    <p class="intro" data-ar-text="كل خطر يمر بالدورة نفسها: حدّده، قيّمه، عالجه، ثم وثّقه وقدّمه.">Every risk goes through the same loop: identify it, score it, treat it, then write it up and present it.</p>
+    <div class="grid c3" style="margin-top:2.5rem;text-align:start">
       <div class="card">
-        <div class="item-header">ITEM_02 // SUBMISSION_W12</div>
-        <label class="field" style="margin:.75rem 0">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3z"/><path d="M12 8v4M12 16h.01"/></svg></div>
+        <h3 data-ar-text="1. قيّم الخطر">1. Assess the Risk</h3>
+        <p style="margin:0">List threats for each of the six IS components, find the vulnerability and cause, then score <span class="mono">likelihood × impact</span> on the 5×5 matrix.</p>
+      </div>
+      <div class="card">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
+        <h3 data-ar-text="2. تحكّم فيه">2. Control It</h3>
+        <p style="margin:0">Choose avoid, transfer, mitigate or accept, name the specific controls, then re-score the residual risk and take a decision against the matrix.</p>
+      </div>
+      <div class="card">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <h3 data-ar-text="3. وثّق وقدّم">3. Report &amp; Present</h3>
+        <p style="margin:0">Turn the plan into the 15-20 page report with 20-30 references, then a 10-15 minute PowerPoint in Week 13 or 14.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="modules-sec" aria-labelledby="h-mod">
+    <div class="section-head">
+      <div>
+        <div class="section-label" data-ar-text="وحدات المشروع">Project modules</div>
+        <h2 id="h-mod" data-ar-text="ثلاث مراحل، إحدى عشرة أداة">Three Phases, Eleven Tools</h2>
+        <p data-ar-text="كل وحدة تغطي جزءًا من المواصفات أو معيارًا في التقييم، وتحفظ عملكم تلقائيًا.">Each module covers part of the spec or a rubric criterion, and saves your work automatically.</p>
+      </div>
+      <a class="btn" href="rubric/" data-ar-text="عرض معايير التقييم">View the rubric</a>
+    </div>
+    <div class="grid c3" id="modules"></div>
+  </section>
+
+  <section class="section" id="progress" aria-labelledby="h-prog">
+    <div class="section-head">
+      <div>
+        <h2 id="h-prog" data-ar-text="التقدم وأعلى المخاطر">Progress &amp; Top Risks</h2>
+        <p data-ar-text="كل قائمة وأداة تغذي هذا المؤشر، والمخاطر مرتبة حسب درجتها الأصلية.">Every checklist and workbench feeds this meter; risks are ranked by inherent score.</p>
+      </div>
+      <a class="link-arrow" href="risk-plan/#register"><span data-ar-text="سجل المخاطر الكامل">Full risk register</span> →</a>
+    </div>
+    <div class="grid c2">
+      <div class="meta-panel">
+        <div class="meta-head"><span data-ar-text="تقدمكم">Your progress</span><span class="total-big" id="overall-pct" style="font-size:1.6rem">0<small>%</small></span></div>
+        <div style="padding:1rem 1.25rem">
+          <div class="meter big heat" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-meter" aria-label="Overall progress"><span style="width:0"></span></div>
+          <div id="area-meters" style="margin-top:1rem"></div>
+        </div>
+      </div>
+      <div class="meta-panel">
+        <div class="meta-head"><span data-ar-text="أعلى المخاطر">Top risks</span><span class="mono small" style="color:var(--red-text);display:inline-flex;align-items:center;gap:.4rem"><span class="dot red"></span>LIVE</span></div>
+        <div id="top-risks"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="deadlines" aria-labelledby="h-dead">
+    <div class="section-label" data-ar-text="المواعيد">Deadlines</div>
+    <h2 id="h-dead" data-ar-text="المواعيد النهائية">Lock In the Dates</h2>
+    <p class="intro" data-ar-text="أدخلوا التواريخ الحقيقية من المدرس. التسليم في الأسبوع 12 والعروض في الأسبوعين 13 و 14.">Enter the real dates from the instructor. Submission is in Week 12; presentations are in Weeks 13 and 14. The countdown in the header uses the submission date.</p>
+    <div class="grid c2" style="margin-top:1.5rem">
+      <div class="card">
+        <div class="item-header">SUBMISSION · WEEK 12</div>
+        <label class="field" style="margin:.9rem 0">
           <span data-ar-text="موعد التسليم (الأسبوع 12)">Submission deadline (Week 12)</span>
           <input type="datetime-local" id="deadline-input">
         </label>
-        <div class="data-blocks" id="cd-submit" style="margin:.5rem 0 0"></div>
+        <div class="data-blocks" id="cd-submit" style="margin:0"></div>
       </div>
       <div class="card">
-        <div class="item-header">ITEM_03 // PRESENTATION_W13-14</div>
-        <label class="field" style="margin:.75rem 0">
+        <div class="item-header">PRESENTATION · WEEK 13-14</div>
+        <label class="field" style="margin:.9rem 0">
           <span data-ar-text="موعد عرضنا (الأسبوع 13 أو 14)">Our presentation slot (Week 13 or 14)</span>
           <input type="datetime-local" id="pres-input">
         </label>
-        <div class="data-blocks" id="cd-pres" style="margin:.5rem 0 0"></div>
+        <div class="data-blocks" id="cd-pres" style="margin:0"></div>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="s-mod">
-    <div class="section-label" id="s-mod">03_MODULES</div>
-    <h2 data-ar-text="الوحدات">Modules</h2>
-    <div class="grid auto" id="modules"></div>
-  </section>
-
-  <section class="section" aria-labelledby="s-sync">
-    <div class="section-label" id="s-sync">04_DATA_SYNC</div>
-    <h2 data-ar-text="مشاركة التقدم بين الأعضاء الأربعة">Share progress between the four of us</h2>
-    <div class="grid c2">
+  <section class="section" id="sync" aria-labelledby="h-sync">
+    <div class="section-label" data-ar-text="مزامنة البيانات">Data sync</div>
+    <h2 id="h-sync" data-ar-text="مشاركة التقدم بين الأعضاء الأربعة">Share Progress Between the Four of Us</h2>
+    <div class="grid c2" style="margin-top:1.5rem">
       <div class="card">
         <ol>
-          <li data-ar-text="كل شيء يُحفظ تلقائيًا في هذا المتصفح فقط.">Everything saves automatically in this browser only (localStorage).</li>
+          <li data-ar-text="كل شيء يُحفظ تلقائيًا في هذا المتصفح فقط.">Everything saves automatically in this browser only.</li>
           <li data-ar-text="صدّروا ملف JSON وأرسلوه في مجموعة الفريق.">Export a JSON file and send it in the group chat.</li>
           <li data-ar-text="الأعضاء الآخرون يستوردون الملف ويختارون دمج أو استبدال.">The others import it and choose Merge (combine with theirs) or Replace (use the file only).</li>
           <li data-ar-text="اتفقوا على عضو واحد يحتفظ بالنسخة الرئيسية قبل كل اجتماع.">Agree on one member who keeps the master copy before each meeting.</li>
@@ -116,9 +157,18 @@
         </div>
       </div>
       <div class="note" style="align-self:start">
-        <strong data-ar-text="النزاهة الأكاديمية">ACADEMIC_INTEGRITY</strong>
-        <span data-ar-text="هذا الموقع يساعد على التخطيط والمتابعة فقط. نص التقرير يجب أن يكون من كتابتنا، وكل مصدر يجب الاستشهاد به. الانتحال فوق 5% يعني صفرًا.">This site helps us plan and track. The report text must be our own work, written in our own words, and every source must be cited. Similarity above 5% scores zero. Do not paste worksheet notes into the report without rewriting them as prose.</span>
+        <strong data-ar-text="النزاهة الأكاديمية">Academic integrity</strong>
+        <span data-ar-text="هذا الموقع يساعد على التخطيط والمتابعة فقط. نص التقرير يجب أن يكون من كتابتنا، وكل مصدر يجب الاستشهاد به. الانتحال فوق 5% يعني صفرًا.">This lab helps us plan and track. The report text must be our own work, written in our own words, and every source must be cited. Similarity above 5% scores zero. Do not paste worksheet notes into the report without rewriting them as prose.</span>
       </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="h-cta">
+    <h2 id="h-cta" data-ar-text="جاهزون لبناء خطة المخاطر؟">Ready to build the risk plan?</h2>
+    <p data-ar-text="ابدأوا باختيار الشركة، أو افتحوا المنصة وأضيفوا أول خطر.">Start by locking in the company, or open the workbench and log your first risk.</p>
+    <div class="hero-actions">
+      <a class="btn primary lg" href="risk-plan/" data-ar-text="افتح منصة المخاطر">Open the Workbench</a>
+      <a class="btn lg" href="company/" data-ar-text="اختر الشركة">Choose a Company</a>
     </div>
   </section>
 
